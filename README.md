@@ -35,7 +35,7 @@ L’annexe du projet fait référence pour les règles. Le contrat 0.2 fait réf
 
 ## Utilisation et accès
 
-Version **0.4.1 publiée le 13 décembre 2026**, avec protection renforcée contre la conversion automatique des couleurs (code `09735d6`). Les fichiers HTTPS et le fonctionnement PWA ont été vérifiés ; la validation Samsung Internet sur téléphone reste à effectuer.
+Version **0.4.1 publiée le 13 décembre 2026** (code `09735d6`). Les fichiers HTTPS, l’API et le fonctionnement PWA ont été vérifiés dans Edge. L’étudiante a également confirmé le démarrage automatique et la possibilité de jouer directement dans Samsung Internet avec le lien normal.
 
 Version précédente : version 0.4 avec PWA, publiée sur GitHub Pages le 25 novembre 2026 (code PWA `698ce4b`). Le design lilas/violet et la palette commune sont conservés. La version 0.2 publiée pour `jalon-1` reste identifiable dans Git. La version de l’application est distincte de la version du contrat API (0.2).
 
@@ -52,7 +52,7 @@ L’interface affiche les règles, les essais et les indices. Les noms accompagn
 2. Pour corriger une position, cliquer sur cette position puis sur une couleur. La position active est entourée et indiquée par un texte.
 3. Cliquer sur « Valider la proposition ». « Effacer » vide les quatre positions sans consommer d’essai.
 
-Les boutons natifs s’utilisent aussi avec Tab, puis Entrée ou Espace. Sur ordinateur, l’historique est à droite du jeu et les règles en dessous. Sur petit écran, l’ordre est jeu, historique, règles. Le rendu et le confort sur appareils réels restent à vérifier pour cette version.
+Les boutons natifs s’utilisent aussi avec Tab, puis Entrée ou Espace. Sur ordinateur, l’historique est à droite du jeu et les règles en dessous. Sur petit écran, l’ordre est jeu, historique, règles. L’étudiante a effectué des essais sur téléphone Samsung avec Samsung Internet ; les résultats rapportés et leurs limites figurent dans les vérifications manuelles ci-dessous. Les petits écrans automatisés restent des simulations, distinctes de ces essais réels.
 
 ### Installer et utiliser la PWA
 
@@ -99,7 +99,7 @@ Le test de navigateur optionnel se lance avec `node tests/pwa-browser.cjs` (Play
 
 ## API commune de test
 
-L’API est implémentée pour le contrat 0.2. Des premiers scénarios manuels sur la version publiée 0.3 sont rapportés comme fonctionnels par l’étudiant (voir « Retour manuel sur l’API »). Sa conformité complète reste à vérifier.
+L’API est implémentée pour le contrat 0.2. Sur l’application publiée 0.4, le testeur API a terminé 2 661 cas automatisés conformes le 2 décembre 2026 ; six contrôles visuels sont restés marqués « manuel ». Un contrôle API ciblé a aussi réussi sur la version publiée 0.4.1 le 13 décembre. Ces résultats portent sur les cas et versions effectivement testés, sans certifier toutes les utilisations possibles ni le testeur du professeur.
 
 L’ouverture de l’application avec `?test=1` expose `window.codeSecretTest`, avec les fonctions suivantes :
 
@@ -164,36 +164,50 @@ Ce scénario est une procédure à exécuter : sa présence dans le README ne co
 ### Choix encore ouverts
 
 - Ajustements de l’interface après les premiers essais de l’étudiant.
-- Validation du confort de la palette sur smartphone.
-- Vérifier l’installation native de la PWA avec l’étudiant dans Edge/Windows, puis sur un smartphone ; les fonctionnalités d’installation, de hors-ligne et de mise à jour sont implémentées en version 0.4.
+- Approfondir le confort et l’accessibilité sur d’autres appareils ; distinguer les essais manuels Samsung déjà rapportés des petits écrans simulés.
+- Compléter si nécessaire le relevé des essais manuels PWA (version, appareil et navigateur exacts). Les confirmations antérieures ne sont pas une vérification d’installation native de la version 0.4.1.
 
 Les décisions prises avec Codex seront expliquées ici au fur et à mesure.
 
 ## Vérifications
 
-### Version 0.4.1 — Couleurs et mode sombre (13 décembre 2026)
+### Bilan des tests déjà exécutés — actualisé le 13 décembre 2026
 
-**Signalement réel de l’étudiante :** dans Samsung Internet sur téléphone, sans installation de l’application, le mode sombre rapproche l’orange du rouge et rend le jaune marron. Sans mode sombre, les couleurs sont normales. Version du navigateur et modèle précis non renseignés. Le défaut Samsung n’a pas été reproduit sur cet ordinateur.
+Cette mise à jour rassemble des résultats existants : **aucun nouveau test n’a été exécuté et aucun fichier du jeu n’a été modifié pour cette actualisation du README**. Les rapports locaux des deux testeurs ont été relus. Leurs versions et leurs portées restent distinctes.
 
-**Changement :** la page déclare désormais `<meta name="color-scheme" content="only light">` avant le chargement du style, et le CSS remplace `color-scheme: light` par `color-scheme: only light`. La déclaration demande explicitement de préserver le thème clair et d’éviter une conversion automatique des couleurs. Les six teintes, la présentation, le moteur et l’API sont conservés. Version affichée et cache PWA : 0.4.1, afin de proposer la nouvelle ressource aux joueurs déjà en cache. Les tests de mise à jour simulent maintenant 0.4.1 → 0.4.2, uniquement sur le serveur local.
+| Date et version testée | Type / environnement | Résultat attendu | Résultat réellement observé |
+| --- | --- | --- | --- |
+| 2 décembre 2026 — application publiée 0.4, API 0.2 | Testeur API séparé, Playwright et Edge 158.0.4370.33, Windows | Réponses et transitions conformes aux attentes de chaque cas | 2 667 cas lancés : **2 661 conformes**, 0 écart, 0 sans résultat ; **6 contrôles visuels marqués « manuel »**, non comptés comme réussis automatiquement. |
+| 9 décembre 2026 — application publiée 0.4 | Testeur d’interface séparé, Playwright et Edge 158.0.4370.61, Windows, avec fenêtre | Actions visibles suivies des affichages attendus | **21 parcours réussis**, 0 écart, 0 non vérifié, 0 non lancé ; **43 captures** conservées. Une exécution sans fenêtre a également terminé les 21 parcours sans écart. |
+| 13 décembre 2026 — application locale 0.4.1 | Node.js : moteur, DOM simulé et cache simulé | Préserver les règles, les interactions simulées et la PWA | **27 tests réussis, 0 échec**, avec `node --test tests/engine.test.cjs tests/interface.test.cjs tests/pwa.test.cjs`. |
+| 13 décembre 2026 — application locale 0.4.1 | Navigateur réel automatisé, Edge 158.0.4370.61, Windows | Cache, hors-ligne, API, clavier, sélection/correction et mise à jour volontaire | Tous les contrôles de `tests/pwa-browser.cjs` ont réussi ; aucune exception JavaScript. Mise à jour **simulée localement** de 0.4.1 vers 0.4.2, pas une publication de 0.4.2. |
+| 13 décembre 2026 — application publiée 0.4.1 | Navigateur réel automatisé, Edge 158.0.4370.61, profil temporaire | Version attendue en HTTPS, cache prêt, API cohérente avec l’écran et jeu hors connexion | `tests/pwa-published.cjs` réussi : portée `/code-secret/`, aucun blocage d’installabilité signalé, indices 1 bien placée / 2 mal placées et compteur 1 ; rechargement hors connexion et proposition acceptée. Installation native non effectuée par Codex. |
 
-Références : [propriété color-scheme et mot-clé only (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme), [transformations du mode sombre Samsung Internet (Samsung Developer)](https://developer.samsung.com/browser/blog/en/2020/12/15/dark-mode-in-samsung-internet). Certaines configurations du navigateur peuvent imposer leur conversion malgré les indications du site. Cette tentative ne garantit donc pas la correction sur Samsung Internet.
+Le contenu HTML, CSS et service worker servi par HTTPS a été comparé aux fichiers locaux après normalisation des fins de ligne Windows/Unix. Aucun tag de remise n’a été déplacé. Les séries complètes API et interface de décembre ont été exécutées sur **0.4**, pas intégralement rejouées sur **0.4.1** ; les contrôles ciblés et les 27 tests du 13 décembre couvrent cette dernière version.
 
-Vérifications réellement exécutées sur Windows, Edge **158.0.4370.61**, le 13 décembre 2026 :
+#### Testeur API — cas couverts et limites
 
-| Type et scénario | Attendu | Observé et limites |
-| --- | --- | --- |
-| Diagnostic avant modification, Edge à 390 × 844 avec préférence sombre et assombrissement Chromium demandé | Chercher une transformation des six couleurs | Pixels centraux conformes aux six valeurs CSS ; déformation Samsung non reproduite. Ne pas présenter cela comme une preuve avant/après du défaut du téléphone. |
-| Node, moteur + DOM simulé + cache simulé | Conserver les comportements existants | 27 tests réussis, 0 échec. |
-| Navigateur réel automatisé, `node tests/dark-mode-browser.cjs` | Rendu identique en clair et avec assombrissement Chromium demandé pour palette, proposition, historique et solution | Quatre comparaisons de captures identiques ; refus incomplet sans consommation d’essai, puis coup valide accepté ; défaite et révélation vérifiées. Profil isolé, petit écran simulé. |
-| Navigateur réel automatisé, `node tests/pwa-browser.cjs` | Cache, hors-ligne, API, clavier, sélection/correction d’une position, mise à jour volontaire, petit écran | Tous les contrôles du script réussis, aucune exception JavaScript. Mise à jour locale simulée vers 0.4.2, pas une publication réelle. |
-| Samsung Internet réel, mode sombre activé/désactivé | Orange et rouge distincts ; jaune conservé ; mêmes couleurs dans palette, sélection, historique et solution | **Non vérifié après modification** : essai à faire par l’étudiante sur la version publiée 0.4.1. |
-| Version HTTPS publique 0.4.1, `tests/pwa-published.cjs` | Ressources et cache mis à jour en ligne | **Vérifié après publication** dans Edge 158.0.4370.61 : version 0.4.1, cache prêt, portée /code-secret/, API avec indices 1 / 2 et essai visible, rechargement hors connexion et proposition acceptée. Aucun blocage d’installabilité signalé ; installation native non effectuée. |
+L’outil appelle l’API de la page publique sans importer le moteur : accès avec/sans `?test=1`, configuration, démarrages valides et invalides, refus et priorité des erreurs, calcul des indices avec doublons, victoire dont le dixième essai, défaite, blocage après la fin, redémarrage et isolation des copies de données.
 
-Le contenu HTML, CSS et service worker servi par HTTPS correspond à la version locale après normalisation des fins de ligne Windows/Unix. Aucun tag de remise déplacé. Le message de console du contrôle publié indiquait encore 0.4 ; son assertion vérifiait bien 0.4.1. Le libellé de ce message a été actualisé.
+La partie étendue vérifie **les 1 296 propositions pour chacun de deux secrets fixés**, soit 2 592 couples, en plus des scénarios ciblés. Elle ne couvre pas tous les 1 296 × 1 296 couples, ne certifie pas statistiquement le hasard et ne teste pas le hors-ligne PWA. Les six contrôles visuels du rapport API restent « manuel » ; le rapport d’interface ultérieur apporte ses propres preuves sans changer rétroactivement ces statuts.
 
-Pour le contrôle sur téléphone : ouvrir la page avec une connexion, accepter « Mettre à jour » si proposé (la partie recommence), comparer la palette et une proposition rouge/bleu/jaune/orange en mode clair et sombre, puis vérifier les mêmes couleurs dans l’historique. Une réinstallation n’est pas nécessaire. Si Samsung force encore la conversion, noter sa version et conserver une capture ; son réglage d’assombrissement des pages peut devoir être désactivé pour ce navigateur. Ne pas déclarer le problème résolu sur téléphone avant ce retour.
+Preuve conservée hors du dépôt du jeu : `testeur-api/rapports/2026-12-02T10-30-14-589Z-a215fe4b/` (fichiers `index.html` et `rapport.json`). Le dossier `testeur-api` est voisin de `code secret` en local ; ce chemin n’est pas un lien public GitHub.
 
+#### Testeur d’interface — parcours couverts et limites
+
+Le testeur joue avec les commandes visibles : ouverture normale, démarrage par « Nouvelle partie » en mode test, sélection de quatre couleurs dans l’ordre, correction d’une seule position, effacement, refus avec zéro à trois couleurs puis coup complet accepté, indices, doublons, conservation des essais, victoire au premier et au dixième essai, défaite et révélation, blocage après la fin, redémarrage dans les trois situations et clavier avec Tab / Entrée / Espace.
+
+Les deux parcours à **320 × 800** et **390 × 800** utilisent des événements tactiles simulés : sélection, correction, ordre des couleurs, indices et disposition jeu / historique / règles. Aucun débordement horizontal ni chevauchement couleur/indice n’a été détecté dans ces parcours. Pour les cas à secret connu, seul `startGame` prépare la partie ; les propositions sont ensuite jouées avec les boutons, sans appel API `submitGuess`.
+
+Preuve conservée hors du dépôt du jeu : `testeur-interface/rapports/2026-12-09T10-17-38-673Z-9dde8e/` (rapport HTML, JSON et 43 captures). Le dossier `testeur-interface` est voisin de `code secret` en local et n’est pas publié avec le jeu. Les captures doivent rester consultables avec leur rapport ; une relecture complète du confort visuel, un lecteur d’écran, les autres navigateurs et un téléphone physique ne sont pas couverts par cette série automatisée. Aucun bonus de mutation n’a été réalisé.
+
+#### Essais manuels rapportés par l’étudiante
+
+| Contexte | Attendu | Observé rapporté | Portée / limites |
+| --- | --- | --- | --- |
+| Proposition de deux couleurs puis validation, avant la création du testeur d’interface | Refus sans consommer d’essai ni ajouter une ligne | Refus confirmé ; compteur inchangé et historique inchangé | Test manuel réussi selon l’étudiante ; date exacte, version et appareil de cet essai non relevés. |
+| Essais PWA antérieurs sur Samsung / Samsung Internet et Edge / Windows | Accès au jeu depuis une icône ; utilisation hors connexion après préparation | L’étudiante avait confirmé l’ajout ou l’installation, l’ouverture du jeu et un essai hors connexion sur téléphone ; installation aussi confirmée sur ordinateur | Retours manuels antérieurs, version exacte et dates non relevées. Ne pas les présenter comme une installation de la version 0.4.1 ni comme une exécution par Codex. |
+| 13 décembre 2026 — lien normal publié, version 0.4.1, Samsung Internet sur téléphone Samsung | Partie démarrée automatiquement, choix des couleurs disponible | Version 0.4.1 affichée ; possibilité de jouer directement confirmée, sans cliquer sur « Nouvelle partie » | Démarrage normal confirmé ; ce retour ne détaille pas une partie complète sur cette version. Modèle exact et version de Samsung Internet non renseignés. |
 
 ### Version 0.4 — PWA (25 novembre 2026)
 
@@ -213,7 +227,7 @@ Des essais réels automatisés ont également été exécutés dans **Microsoft 
 | Mise à jour simulée 0.4.0 → 0.4.1 | Bandeau sans perte de la saisie ; clic pour recharger ; nouveau cache utilisé hors ligne et ancien cache supprimé | Conforme dans Edge ; simulation en mémoire, pas une version publiée |
 | Fenêtre de 390 × 844 pixels et fenêtre ordinateur | Aucun débordement horizontal sur petit écran, contenu lisible et aucune exception JavaScript | Conforme ; captures inspectées |
 
-Limites : la détection d’installabilité n’est pas une installation native complète. L’installation depuis le bouton puis le lancement depuis l’icône Windows restent **à effectuer par l’étudiant**. Le contrôle sur smartphone réel et le cycle de mise à jour entre deux publications GitHub Pages restent **à vérifier**. Le test de mise à jour ci-dessus utilise un serveur local, pas deux déploiements publics.
+Limites au moment de ce contrôle automatisé du 25 novembre : la détection d’installabilité n’est pas une installation native complète, et Codex n’a pas effectué cette installation. Les retours manuels ultérieurs sur ordinateur et téléphone figurent dans le bilan ci-dessus. Le cycle de mise à jour de ce test utilise un serveur local, pas deux déploiements publics.
 
 **Maintenance :** incrémenter `APP_VERSION` dans `service-worker.js` à chaque changement d’un fichier précaché et actualiser `APP_FILES` si nécessaire. Sans cela, les joueurs ayant déjà le cache pourraient garder les anciens fichiers. Garder le nom `service-worker.js`. La liste ne contient ni README, ni conversations, ni état de partie.
 
@@ -240,7 +254,7 @@ Type : **tests manuels rapportés par l’étudiant**, sans nouvelle exécution 
 | `submitGuess` avec rouge, rouge, bleu, vert après les étapes précédentes | Victoire en 2 essais ; 4 bien placées et 0 mal placée | Retour global de fonctionnement ; état exact non fourni | Fonctionnel selon l’étudiant, détail non relevé |
 | Lire `getState()` | État consultable sans jouer de coup ; après cette séquence, `status` à `won` et `attempts` à 2 | Utilité de la commande expliquée ; résultat de lecture non communiqué séparément | Exécution individuelle non confirmée |
 
-Portée : ce retour complète les 21 tests automatisés existants et apporte une première confirmation manuelle de fonctionnement. Il ne constitue pas une preuve de conformité de toute l’API. Restent notamment à documenter : les résultats détaillés, les erreurs et priorités restantes, l’absence de l’API sans `?test=1`, ainsi que les essais clavier et smartphone. La PWA sera traitée dans une étape suivante ; aucun fichier du jeu n’est changé à l’occasion de cette mise à jour documentaire.
+Portée : ce retour complète les 21 tests automatisés existants et apporte une première confirmation manuelle de fonctionnement. Il ne constitue pas une preuve de conformité de toute l’API. Ce paragraphe conserve le retour du 25 novembre : les vérifications plus récentes de l’API, du clavier, du smartphone et de la PWA sont présentées dans le bilan de décembre ci-dessus.
 
 ### Version 0.3 — design et palette commune (25 novembre 2026)
 
@@ -271,7 +285,7 @@ Limite : l’outil de navigateur n’a pas pu démarrer lors de la réalisation 
 - L’URL `https://maissa004.github.io/code-secret/?test=1` répond en HTTP 200. Ce contrôle HTTP ne vérifie pas l’exécution de l’API ni les interactions dans un navigateur. Les limites de validation manuelle décrites ci-dessus restent applicables.
 - Le tag `jalon-1` reste sur la version de remise et n’est pas déplacé.
 
-Essais manuels de la palette restant à documenter : ouvrir `index.html`, choisir trois pastilles puis valider (refus sans essai), ajouter la quatrième (un essai), corriger une position avant une autre validation, puis utiliser « Nouvelle partie ». Refaire la sélection avec Tab et Entrée/Espace, et vérifier la disposition sur téléphone. Le scénario API à code imposé a fait l’objet du retour global de l’étudiant consigné ci-dessus ; les résultats détaillés restent à relever.
+Lors de cette publication 0.3, les essais de palette, de correction, de clavier et de téléphone n’étaient pas tous documentés. Les parcours automatisés et retours manuels ultérieurs sont maintenant décrits dans le bilan de décembre ; ils ne changent pas rétroactivement les observations de la version 0.3.
 
 ### Version 0.2 — révélation après défaite (18 novembre 2026)
 
@@ -291,7 +305,7 @@ Objectif : permettre de comprendre la solution après une défaite, tout en cons
 | Nouvelle partie après défaite | Solution précédente masquée ; historique vide et compteur à zéro | Conforme |
 | API et interface normale | Pas de champ `secret`/`solution` dans l’état, pas de méthode de révélation dans l’API ; validation et remise à zéro préservées | Conforme dans les cas automatisés |
 
-Limites : ces tests contrôlent le moteur et le contenu d’un DOM simulé, pas le rendu visuel, l’accessibilité réelle ou le tactile. Le contrôle complet de la révélation dans un navigateur reste **à vérifier** ; le retour de l’étudiant et les contrôles de publication ci-dessous ont une portée limitée. Les essais manuels de la version 0.1 ci-dessous ne valent pas comme validation manuelle de cette évolution.
+Limites : ces tests contrôlent le moteur et le contenu d’un DOM simulé, pas le rendu visuel, l’accessibilité réelle ou le tactile. Le contrôle navigateur de la révélation n’avait pas encore été effectué à cette étape ; il est désormais couvert dans les parcours du 9 décembre sur la version 0.4. Le retour de l’étudiant et les contrôles de publication ci-dessous conservent leur portée initiale limitée. Les essais manuels de la version 0.1 ci-dessous ne valent pas comme validation manuelle de cette évolution.
 
 Pour vérifier rapidement la nouvelle fonction dans le navigateur, ouvrir `index.html?test=1` puis exécuter dans la console :
 
@@ -335,7 +349,7 @@ L’étudiant a confirmé dans la conversation que les trois scénarios ci-desso
 | Ajouter la quatrième couleur et valider | Compteur à 1 ; une ligne avec les quatre couleurs et les deux nombres d’indices | Comportement conforme confirmé par l’étudiant | Réussi, manuel |
 | Cliquer sur « Nouvelle partie » après un essai | Compteur à 0 ; historique et sélection effacés | Comportement conforme confirmé par l’étudiant | Réussi, manuel |
 
-Ces essais vérifient les premiers comportements de l’interface. Ils ne valident pas l’exactitude des indices par rapport à un code connu, la conformité de l’API ni l’utilisation sur smartphone. Les tests détaillés de l’API restent **à vérifier**.
+Ces essais vérifient les premiers comportements de l’interface. Ils ne valident pas l’exactitude des indices par rapport à un code connu, la conformité de l’API ni l’utilisation sur smartphone. Les tests détaillés de l’API ont ensuite été exécutés sur la version 0.4 le 2 décembre ; voir le bilan ci-dessus.
 
 ### Tests du moteur et vérifications restantes
 
@@ -350,8 +364,8 @@ Ces essais vérifient les premiers comportements de l’interface. Ils ne valide
 | Démarrer une nouvelle partie après victoire ou défaite | Compteur à zéro, historique vide et champs `last…` à null | Résultat conforme | Réussi, automatisé |
 | Démarrage invalide et entrées incorrectes | Erreurs normalisées dans l’ordre prévu ; démarrage invalide sans mutation | Résultat conforme | Réussi, automatisé |
 | Modifier les tableaux fournis et les objets retournés | Aucun changement indirect de l’état interne | Résultat conforme | Réussi, automatisé |
-| Comparer l’API avec l’écran, avec et sans `?test=1` | État cohérent et exposition conditionnelle de l’API | Non vérifié dans un navigateur | Prévu |
-| Jouer au clavier et sur smartphone | Sélection, validation et historique utilisables | Non vérifié | Prévu, manuel |
+| Comparer l’API avec l’écran, avec et sans `?test=1` | État cohérent et exposition conditionnelle de l’API | Accès contrôlé par le testeur API du 2 décembre (0.4) ; cohérence écran/API vérifiée par le scénario PWA publié du 13 décembre (0.4.1) | Réussi dans les cas exécutés |
+| Jouer au clavier et sur smartphone | Commandes utilisables et affichage adapté | Clavier et petits écrans simulés : parcours du 9 décembre réussis sur 0.4 ; essais Samsung rapportés séparément ci-dessus | Réussi dans les parcours couverts ; validation mobile partielle |
 
 Pour chaque vérification exécutée, noter :
 
@@ -365,12 +379,13 @@ Pour une correction, conserver la preuve du défaut avant modification et le ré
 
 ## Limites actuelles
 
-- Les premiers essais locaux sont rapportés par l’étudiant, sans indication du navigateur et de l’appareil. Codex a ensuite vérifié les trois comportements de base sur la version publiée, comme détaillé ci-dessus. Cela ne constitue pas une vérification complète.
-- Le dépôt GitHub est créé et relié au dossier local. La documentation initiale est enregistrée dans le commit `2f6631e` et envoyée sur la branche `main`.
-- GitHub Pages est configuré sur `main` à la racine du dépôt.
-- La conformité complète de l’API dans un navigateur et sur GitHub Pages reste à vérifier.
-- Le clavier a été vérifié automatiquement dans Edge pour la version 0.4 ; les essais manuels sur smartphone et au tactile restent à effectuer.
-- Aucune correction fonctionnelle avec preuve avant/après n’a encore été documentée ; ne pas en inventer pour le rendu.
+- Les résultats portent sur les versions, appareils et cas indiqués ; aucune certification générale n’est revendiquée. Le contrôle avec l’outil du professeur reste non vérifié.
+- Les séries complètes des testeurs API et interface concernent la version publiée 0.4. La version 0.4.1 dispose des 27 tests et des contrôles ciblés navigateur/HTTPS décrits ci-dessus.
+- Les six contrôles visuels du rapport API ne sont pas automatiquement validés. La lecture complète des captures d’interface, les autres navigateurs, les lecteurs d’écran et toutes les configurations d’appareil ne sont pas couverts.
+- Les essais manuels smartphone et PWA rapportés ne donnent pas tous une date, un modèle, une version de navigateur et un scénario complet. Les simulations ne remplacent pas ces essais réels.
+- Le cycle de mise à jour PWA complet avant/après entre deux publications réelles n’a pas été vérifié de bout en bout ; les simulations locales sont distinguées du site public.
+- Les rapports détaillés des testeurs restent dans les dossiers locaux séparés, hors du dépôt et du site publié.
+- Le retour sur le jeu d’un camarade reste à documenter. Une correction fonctionnelle du jeu avec preuve avant/après n’a pas encore été documentée ; ne pas en inventer pour le rendu. Le bonus de mutation n’a pas été réalisé.
 
 ## Jalons
 
