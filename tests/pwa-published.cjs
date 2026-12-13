@@ -9,7 +9,7 @@ const {chromium}=require('playwright');
     const url='https://maissa004.github.io/code-secret/';
     const page=await context.newPage();
     await page.goto(url);
-    await page.getByText('VERSION 0.4',{exact:true}).waitFor();
+    await page.getByText('VERSION 0.4.1',{exact:true}).waitFor();
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await page.getByText('Le jeu est prêt à être utilisé hors connexion.',{exact:true}).waitFor();
     const scope=await page.evaluate(async()=>(await navigator.serviceWorker.getRegistration()).scope);

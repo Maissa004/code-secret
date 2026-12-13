@@ -35,7 +35,9 @@ L’annexe du projet fait référence pour les règles. Le contrat 0.2 fait réf
 
 ## Utilisation et accès
 
-État actuel : version 0.4 avec PWA, publiée sur GitHub Pages le 25 novembre 2026 (code PWA `698ce4b`). Le design lilas/violet et la palette commune sont conservés. La version 0.2 publiée pour `jalon-1` reste identifiable dans Git. La version de l’application est distincte de la version du contrat API (0.2).
+Version locale préparée le 13 décembre 2026 : **0.4.1**, avec protection renforcée contre la conversion automatique des couleurs (validation Samsung Internet encore à effectuer). Cette modification n’est pas encore publiée.
+
+Dernière version publiée : version 0.4 avec PWA, publiée sur GitHub Pages le 25 novembre 2026 (code PWA `698ce4b`). Le design lilas/violet et la palette commune sont conservés. La version 0.2 publiée pour `jalon-1` reste identifiable dans Git. La version de l’application est distincte de la version du contrat API (0.2).
 
 - Lancement local : ouvrir `index.html` dans un navigateur (double-clic sur le fichier). Aucune installation ni compilation n’est nécessaire pour jouer.
 - Dépôt GitHub : [Maissa004/code-secret](https://github.com/Maissa004/code-secret).
@@ -83,6 +85,7 @@ Documentation technique utilisée : [manifeste web](https://web.dev/learn/pwa/we
 - `tests/engine.test.cjs` : tests automatisés du moteur.
 - `tests/interface.test.cjs` : tests de l’interface et de son lien avec l’API en DOM simulé (sans rendu de navigateur).
 - `tests/pwa.test.cjs` : manifeste, icônes et comportement du cache en environnement simulé.
+- `tests/dark-mode-browser.cjs` : comparaison du rendu des couleurs en clair et avec assombrissement Chromium demandé ; ne remplace pas un essai Samsung Internet.
 - `tests/pwa-browser.cjs` : scénario optionnel dans Edge automatisé avec un profil temporaire, si Playwright et Edge sont disponibles.
 - `tests/pwa-published.cjs` : contrôle volontaire du site HTTPS publié (installabilité, API et rechargement hors ligne), avec les mêmes outils et un profil temporaire.
 
@@ -167,6 +170,28 @@ Ce scénario est une procédure à exécuter : sa présence dans le README ne co
 Les décisions prises avec Codex seront expliquées ici au fur et à mesure.
 
 ## Vérifications
+
+### Version locale 0.4.1 — Couleurs et mode sombre (13 décembre 2026)
+
+**Signalement réel de l’étudiante :** dans Samsung Internet sur téléphone, sans installation de l’application, le mode sombre rapproche l’orange du rouge et rend le jaune marron. Sans mode sombre, les couleurs sont normales. Version du navigateur et modèle précis non renseignés. Le défaut Samsung n’a pas été reproduit sur cet ordinateur.
+
+**Changement :** la page déclare désormais `<meta name="color-scheme" content="only light">` avant le chargement du style, et le CSS remplace `color-scheme: light` par `color-scheme: only light`. La déclaration demande explicitement de préserver le thème clair et d’éviter une conversion automatique des couleurs. Les six teintes, la présentation, le moteur et l’API sont conservés. Version affichée et cache PWA : 0.4.1, afin de proposer la nouvelle ressource aux joueurs déjà en cache. Les tests de mise à jour simulent maintenant 0.4.1 → 0.4.2, uniquement sur le serveur local.
+
+Références : [propriété color-scheme et mot-clé only (MDN)](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme), [transformations du mode sombre Samsung Internet (Samsung Developer)](https://developer.samsung.com/browser/blog/en/2020/12/15/dark-mode-in-samsung-internet). Certaines configurations du navigateur peuvent imposer leur conversion malgré les indications du site. Cette tentative ne garantit donc pas la correction sur Samsung Internet.
+
+Vérifications réellement exécutées sur Windows, Edge **158.0.4370.61**, le 13 décembre 2026 :
+
+| Type et scénario | Attendu | Observé et limites |
+| --- | --- | --- |
+| Diagnostic avant modification, Edge à 390 × 844 avec préférence sombre et assombrissement Chromium demandé | Chercher une transformation des six couleurs | Pixels centraux conformes aux six valeurs CSS ; déformation Samsung non reproduite. Ne pas présenter cela comme une preuve avant/après du défaut du téléphone. |
+| Node, moteur + DOM simulé + cache simulé | Conserver les comportements existants | 27 tests réussis, 0 échec. |
+| Navigateur réel automatisé, `node tests/dark-mode-browser.cjs` | Rendu identique en clair et avec assombrissement Chromium demandé pour palette, proposition, historique et solution | Quatre comparaisons de captures identiques ; refus incomplet sans consommation d’essai, puis coup valide accepté ; défaite et révélation vérifiées. Profil isolé, petit écran simulé. |
+| Navigateur réel automatisé, `node tests/pwa-browser.cjs` | Cache, hors-ligne, API, clavier, sélection/correction d’une position, mise à jour volontaire, petit écran | Tous les contrôles du script réussis, aucune exception JavaScript. Mise à jour locale simulée vers 0.4.2, pas une publication réelle. |
+| Samsung Internet réel, mode sombre activé/désactivé | Orange et rouge distincts ; jaune conservé ; mêmes couleurs dans palette, sélection, historique et solution | **Non vérifié après modification** : essai à faire par l’étudiante après publication. |
+| Version HTTPS publique 0.4.1, `tests/pwa-published.cjs` | Ressources et cache mis à jour en ligne | **Non vérifié : version 0.4.1 non publiée.** Le script est prêt pour cette version. |
+
+Pour le contrôle sur téléphone après publication : ouvrir la page avec une connexion, accepter « Mettre à jour » si proposé (la partie recommence), comparer la palette et une proposition rouge/bleu/jaune/orange en mode clair et sombre, puis vérifier les mêmes couleurs dans l’historique. Une réinstallation n’est pas nécessaire. Si Samsung force encore la conversion, noter sa version et conserver une capture ; son réglage d’assombrissement des pages peut devoir être désactivé pour ce navigateur. Ne pas déclarer le problème résolu sur téléphone avant ce retour.
+
 
 ### Version 0.4 — PWA (25 novembre 2026)
 

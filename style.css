@@ -1,6 +1,7 @@
 @charset "UTF-8";
 :root {
-  color-scheme: light;
+  /* Les couleurs sont des indices du jeu : refuser leur conversion automatique. */
+  color-scheme: only light;
   --ink: #4c2876; --accent: #7852ac; --muted: #726080;
   --paper: #f5f0fc; --line: #ded0ed; --soft: #f1e9fa;
   --rouge: #d44b4b; --bleu: #4777be; --vert: #398765;

@@ -1,5 +1,5 @@
 /* Changer cette version à chaque modification d’un fichier de l’application. */
-const APP_VERSION = "0.4.0";
+const APP_VERSION = "0.4.1";
 const CACHE_PREFIX = `code-secret:${self.registration.scope}:`;
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 const APP_FILES = [

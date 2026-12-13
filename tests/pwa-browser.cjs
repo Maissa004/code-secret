@@ -13,8 +13,8 @@ const server=http.createServer((req,res)=>{
   const file=url.pathname.replace(/^\/code-secret\//,'') || 'index.html';
   if(!url.pathname.startsWith('/code-secret/') || !allowed.has(file)) {res.writeHead(404);res.end();return;}
   let data=fs.readFileSync(path.join(root,file));
-  if(nextVersion && file==='service-worker.js') data=Buffer.from(data.toString().replace('APP_VERSION = "0.4.0"','APP_VERSION = "0.4.1"'));
-  if(nextVersion && file==='index.html') data=Buffer.from(data.toString().replace('VERSION 0.4','VERSION 0.4.1'));
+  if(nextVersion && file==='service-worker.js') data=Buffer.from(data.toString().replace('APP_VERSION = "0.4.1"','APP_VERSION = "0.4.2"'));
+  if(nextVersion && file==='index.html') data=Buffer.from(data.toString().replace('VERSION 0.4.1','VERSION 0.4.2'));
   res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});res.end(data);
 });
 
@@ -80,12 +80,12 @@ const server=http.createServer((req,res)=>{
     await page.locator('#app-update').waitFor({state:'visible'});
     assert.equal(await page.locator('#selection-count').innerText(),'1 / 4');
     await page.getByRole('button',{name:'Mettre à jour',exact:true}).click();
-    await page.getByText('VERSION 0.4.1',{exact:true}).waitFor();
+    await page.getByText('VERSION 0.4.2',{exact:true}).waitFor();
     assert.equal(await page.locator('#selection-count').innerText(),'0 / 4');
     const cachesLeft=await page.evaluate(()=>caches.keys());
     assert.equal(cachesLeft.filter(key=>key.startsWith('code-secret:')).length,1);
     await context.setOffline(true); await page.reload();
-    await page.getByText('VERSION 0.4.1',{exact:true}).waitFor();
+    await page.getByText('VERSION 0.4.2',{exact:true}).waitFor();
     console.log('PASS : mise à jour proposée sans interrompre la partie, appliquée au clic, nouvelle version hors ligne.');
     await context.setOffline(false);
     await page.setViewportSize({width:390,height:844});
