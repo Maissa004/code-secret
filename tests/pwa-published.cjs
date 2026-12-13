@@ -17,7 +17,7 @@ const {chromium}=require('playwright');
     const cdp=await context.newCDPSession(page);
     const errors=await cdp.send('Page.getInstallabilityErrors');
     assert.deepEqual(errors.installabilityErrors,[]);
-    console.log('PASS HTTPS : version 0.4, cache prêt, portée /code-secret/ et aucun blocage d’installabilité.');
+    console.log('PASS HTTPS : version 0.4.1, cache prêt, portée /code-secret/ et aucun blocage d’installabilité.');
     const apiPage=await context.newPage();await apiPage.goto(url+'?test=1');
     const state=await apiPage.evaluate(async()=>{
       await window.codeSecretTest.startGame({secret:['rouge','rouge','bleu','vert']});

@@ -35,9 +35,9 @@ L’annexe du projet fait référence pour les règles. Le contrat 0.2 fait réf
 
 ## Utilisation et accès
 
-Version locale préparée le 13 décembre 2026 : **0.4.1**, avec protection renforcée contre la conversion automatique des couleurs (validation Samsung Internet encore à effectuer). Cette modification n’est pas encore publiée.
+Version **0.4.1 publiée le 13 décembre 2026**, avec protection renforcée contre la conversion automatique des couleurs (code `09735d6`). Les fichiers HTTPS et le fonctionnement PWA ont été vérifiés ; la validation Samsung Internet sur téléphone reste à effectuer.
 
-Dernière version publiée : version 0.4 avec PWA, publiée sur GitHub Pages le 25 novembre 2026 (code PWA `698ce4b`). Le design lilas/violet et la palette commune sont conservés. La version 0.2 publiée pour `jalon-1` reste identifiable dans Git. La version de l’application est distincte de la version du contrat API (0.2).
+Version précédente : version 0.4 avec PWA, publiée sur GitHub Pages le 25 novembre 2026 (code PWA `698ce4b`). Le design lilas/violet et la palette commune sont conservés. La version 0.2 publiée pour `jalon-1` reste identifiable dans Git. La version de l’application est distincte de la version du contrat API (0.2).
 
 - Lancement local : ouvrir `index.html` dans un navigateur (double-clic sur le fichier). Aucune installation ni compilation n’est nécessaire pour jouer.
 - Dépôt GitHub : [Maissa004/code-secret](https://github.com/Maissa004/code-secret).
@@ -171,7 +171,7 @@ Les décisions prises avec Codex seront expliquées ici au fur et à mesure.
 
 ## Vérifications
 
-### Version locale 0.4.1 — Couleurs et mode sombre (13 décembre 2026)
+### Version 0.4.1 — Couleurs et mode sombre (13 décembre 2026)
 
 **Signalement réel de l’étudiante :** dans Samsung Internet sur téléphone, sans installation de l’application, le mode sombre rapproche l’orange du rouge et rend le jaune marron. Sans mode sombre, les couleurs sont normales. Version du navigateur et modèle précis non renseignés. Le défaut Samsung n’a pas été reproduit sur cet ordinateur.
 
@@ -187,10 +187,12 @@ Vérifications réellement exécutées sur Windows, Edge **158.0.4370.61**, le 1
 | Node, moteur + DOM simulé + cache simulé | Conserver les comportements existants | 27 tests réussis, 0 échec. |
 | Navigateur réel automatisé, `node tests/dark-mode-browser.cjs` | Rendu identique en clair et avec assombrissement Chromium demandé pour palette, proposition, historique et solution | Quatre comparaisons de captures identiques ; refus incomplet sans consommation d’essai, puis coup valide accepté ; défaite et révélation vérifiées. Profil isolé, petit écran simulé. |
 | Navigateur réel automatisé, `node tests/pwa-browser.cjs` | Cache, hors-ligne, API, clavier, sélection/correction d’une position, mise à jour volontaire, petit écran | Tous les contrôles du script réussis, aucune exception JavaScript. Mise à jour locale simulée vers 0.4.2, pas une publication réelle. |
-| Samsung Internet réel, mode sombre activé/désactivé | Orange et rouge distincts ; jaune conservé ; mêmes couleurs dans palette, sélection, historique et solution | **Non vérifié après modification** : essai à faire par l’étudiante après publication. |
-| Version HTTPS publique 0.4.1, `tests/pwa-published.cjs` | Ressources et cache mis à jour en ligne | **Non vérifié : version 0.4.1 non publiée.** Le script est prêt pour cette version. |
+| Samsung Internet réel, mode sombre activé/désactivé | Orange et rouge distincts ; jaune conservé ; mêmes couleurs dans palette, sélection, historique et solution | **Non vérifié après modification** : essai à faire par l’étudiante sur la version publiée 0.4.1. |
+| Version HTTPS publique 0.4.1, `tests/pwa-published.cjs` | Ressources et cache mis à jour en ligne | **Vérifié après publication** dans Edge 158.0.4370.61 : version 0.4.1, cache prêt, portée /code-secret/, API avec indices 1 / 2 et essai visible, rechargement hors connexion et proposition acceptée. Aucun blocage d’installabilité signalé ; installation native non effectuée. |
 
-Pour le contrôle sur téléphone après publication : ouvrir la page avec une connexion, accepter « Mettre à jour » si proposé (la partie recommence), comparer la palette et une proposition rouge/bleu/jaune/orange en mode clair et sombre, puis vérifier les mêmes couleurs dans l’historique. Une réinstallation n’est pas nécessaire. Si Samsung force encore la conversion, noter sa version et conserver une capture ; son réglage d’assombrissement des pages peut devoir être désactivé pour ce navigateur. Ne pas déclarer le problème résolu sur téléphone avant ce retour.
+Le contenu HTML, CSS et service worker servi par HTTPS correspond à la version locale après normalisation des fins de ligne Windows/Unix. Aucun tag de remise déplacé. Le message de console du contrôle publié indiquait encore 0.4 ; son assertion vérifiait bien 0.4.1. Le libellé de ce message a été actualisé.
+
+Pour le contrôle sur téléphone : ouvrir la page avec une connexion, accepter « Mettre à jour » si proposé (la partie recommence), comparer la palette et une proposition rouge/bleu/jaune/orange en mode clair et sombre, puis vérifier les mêmes couleurs dans l’historique. Une réinstallation n’est pas nécessaire. Si Samsung force encore la conversion, noter sa version et conserver une capture ; son réglage d’assombrissement des pages peut devoir être désactivé pour ce navigateur. Ne pas déclarer le problème résolu sur téléphone avant ce retour.
 
 
 ### Version 0.4 — PWA (25 novembre 2026)
