@@ -151,6 +151,25 @@ Les décisions prises avec Codex seront expliquées ici au fur et à mesure.
 
 ## Vérifications
 
+### Nouvelle série d’interface sur 0.4.1 — 16 décembre 2026
+
+Le testeur d’interface séparé a rejoué les **21 parcours** sur `https://maissa004.github.io/code-secret/`. Version affichée vérifiée dans chacun des 21 parcours : **VERSION 0.4.1**. Environnement : **Microsoft Edge 158.0.4370.61 sur Windows**, Playwright sans fenêtre, contextes isolés et service workers bloqués. L’empreinte de suite est identique à celle de l’exécution finale du 9 décembre ; le testeur et le jeu n’ont pas été modifiés.
+
+**Résultat : 21 parcours prévus et réussis, 0 écart, 0 non vérifié, 0 non lancé ; 43 captures conservées.**
+
+| Actions / situations testées | Attendu avant exécution | Observé dans le rapport |
+| --- | --- | --- |
+| Ouverture normale et démarrage du mode test, sélection, correction ciblée et effacement | Commandes disponibles selon l’état ; couleurs dans l’ordre ; seule la position choisie change ; effacement sans essai | Vérifications réussies. |
+| Propositions incomplètes (0 à 3 couleurs), coup complet, doublons et plusieurs essais | Refus sans consommer d’essai ni ajouter de ligne ; coup complet accepté ; ordre, compteur, indices et conservation des anciennes lignes corrects | Vérifications réussies, dont indices 1 / 2 et exemple des quatre rouges donnant 2 / 0. |
+| Victoire au premier et au dixième essai, défaite, clic après fin, nouvelle partie dans les trois situations | Victoire prioritaire au dixième ; révélation après défaite ; commandes bloquées après fin ; réinitialisation puis nouveau coup possible | Vérifications réussies. |
+| Clavier et deux écrans étroits simulés (320 × 800, 390 × 800) | Tab / Entrée / Espace utilisables avec focus visible ; sélection/correction/validation tactiles simulées ; ordre jeu/historique/règles, indices sans chevauchement et pas de débordement horizontal | Vérifications réussies dans les conditions simulées. |
+
+Preuve locale : `testeur-interface/rapports/2026-12-16T10-25-48-909Z-ff1881/` avec `index.html`, `rapport.json` et 43 captures. Les fichiers de capture ont été vérifiés présents et non vides. Le dossier reste hors du dépôt du jeu. Empreinte de suite : `460242fd5fb9a3dc33f1e68eab4663c8cccdad235a452e71405ab1e342bc2f61`.
+
+Limites : les contrôles automatisés ne remplacent pas la relecture humaine complète des captures ni un téléphone réel, un lecteur d’écran ou tous les navigateurs. Les modes normal et `?test=1` sont utilisés selon le parcours ; seuls les démarrages à secret connu sont préparés par API, les propositions passent par les commandes visibles. Le commit publié n’est pas authentifié par le rapport : la version affichée et l’empreinte du testeur y sont relevées.
+
+La reprise API du même jour et cette reprise d’interface portent donc toutes deux sur l’application publiée **0.4.1**. Les exécutions du 9 décembre sur 0.4 restent conservées ci-dessous. Cette mise à jour documentaire ne relance aucun test et ne modifie aucun fichier du jeu.
+
 ### Essais croisés et extérieurs — retour du 16 décembre 2026
 
 L’étudiante indique avoir réalisé les échanges suivants :
@@ -248,7 +267,7 @@ Cette mise à jour rassemble des résultats existants : **aucun nouveau test n�
 | 13 décembre 2026 — application locale 0.4.1 | Navigateur réel automatisé, Edge 158.0.4370.61, Windows | Cache, hors-ligne, API, clavier, sélection/correction et mise à jour volontaire | Tous les contrôles de `tests/pwa-browser.cjs` ont réussi ; aucune exception JavaScript. Mise à jour **simulée localement** de 0.4.1 vers 0.4.2, pas une publication de 0.4.2. |
 | 13 décembre 2026 — application publiée 0.4.1 | Navigateur réel automatisé, Edge 158.0.4370.61, profil temporaire | Version attendue en HTTPS, cache prêt, API cohérente avec l’écran et jeu hors connexion | `tests/pwa-published.cjs` réussi : portée `/code-secret/`, aucun blocage d’installabilité signalé, indices 1 bien placée / 2 mal placées et compteur 1 ; rechargement hors connexion et proposition acceptée. Installation native non effectuée par Codex. |
 
-Le contenu HTML, CSS et service worker servi par HTTPS a été comparé aux fichiers locaux après normalisation des fins de ligne Windows/Unix. Aucun tag de remise n’a été déplacé. Les séries complètes API et interface de décembre ont été exécutées sur **0.4**, pas intégralement rejouées sur **0.4.1** ; les contrôles ciblés et les 27 tests du 13 décembre couvrent cette dernière version.
+Le contenu HTML, CSS et service worker servi par HTTPS a été comparé aux fichiers locaux après normalisation des fins de ligne Windows/Unix. Aucun tag de remise n’a été déplacé. À la date de ce bilan du 13 décembre, les séries complètes API et interface avaient été exécutées sur **0.4**, et les contrôles ciblés et 27 tests portaient sur **0.4.1**. Les deux séries complètes ont ensuite été rejouées sur **0.4.1 le 16 décembre**, comme détaillé plus haut.
 
 #### Testeur API — cas couverts et limites
 
@@ -445,7 +464,7 @@ Pour une correction, conserver la preuve du défaut avant modification et le ré
 ## Limites actuelles
 
 - Les résultats portent sur les versions, appareils et cas indiqués ; aucune certification générale n’est revendiquée. Le contrôle avec l’outil du professeur reste non vérifié.
-- La série complète API a été rejouée sur la version publiée 0.4.1 le 16 décembre ; la série complète d’interface reste celle de 0.4. La version 0.4.1 dispose aussi des 27 tests et des contrôles ciblés navigateur/HTTPS décrits ci-dessus.
+- Les séries complètes API et interface ont toutes deux été rejouées sur la version publiée 0.4.1 le 16 décembre, sans écart dans les cas automatisés. La version 0.4.1 dispose aussi des 27 tests et des contrôles ciblés navigateur/HTTPS décrits ci-dessus ; leurs limites restent applicables.
 - Les six contrôles visuels du rapport API ne sont pas automatiquement validés. La lecture complète des captures d’interface, les autres navigateurs, les lecteurs d’écran et toutes les configurations d’appareil ne sont pas couverts.
 - Les essais manuels smartphone et PWA rapportés ne donnent pas tous une date, un modèle, une version de navigateur et un scénario complet. Les simulations ne remplacent pas ces essais réels.
 - Le cycle de mise à jour PWA complet avant/après entre deux publications réelles n’a pas été vérifié de bout en bout ; les simulations locales sont distinguées du site public.

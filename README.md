@@ -60,7 +60,7 @@ Bilan des exécutions existantes, réorganisé le 16 décembre 2026. **Aucun nou
 | 16 décembre — publiée 0.4.1, API 0.2 | Même série API étendue, Edge 158.0.4370.61 / Windows : réponses et transitions attendues | **2 661 cas conformes**, 0 écart, 0 sans résultat ; 6 contrôles visuels « manuel », aucun cas restant. |
 | 16 décembre — API publiée, version visée 0.4.1 | Six étapes manuelles : démarrage, refus incomplet, indices avec doublons, victoire, refus après fin, redémarrage | L’étudiante confirme avoir refait les tests et que tout fonctionne. Confirmation globale, sans relevé individuel de console ; navigateur et appareil non reconfirmés. |
 | 2 décembre — publiée 0.4, API 0.2 | Testeur API, Edge 158.0.4370.33 / Windows : réponses et transitions attendues | **2 661 cas conformes**, 0 écart, 0 sans résultat ; **6 contrôles visuels « manuel »** parmi 2 667 cas lancés. |
-| 9 décembre — publiée 0.4 | Playwright, Edge 158.0.4370.61 / Windows : actions visibles et affichages attendus | **21 parcours réussis**, 0 écart et 0 non vérifié ; **43 captures**. Sélection, correction, refus, indices, fins de partie, redémarrage, clavier et écrans simulés 320/390 px. |
+| 16 décembre — publiée 0.4.1 | Même série d’interface Playwright, Edge 158.0.4370.61 / Windows : actions visibles et affichages attendus | **21 parcours réussis**, 0 écart, 0 non vérifié et 0 non lancé ; **43 captures**. Sélection, correction, refus, indices, fins de partie, redémarrage, clavier et écrans simulés 320/390 px. |
 | 13 décembre — locale 0.4.1 | Node.js : moteur, DOM et cache simulés conformes | **27 tests réussis, 0 échec.** |
 | 13 décembre — locale 0.4.1 | Edge 158.0.4370.61 : PWA, API, clavier, correction, mise à jour et petit écran | Contrôles réussis ; mise à jour vers 0.4.2 **simulée localement**. |
 | 13 décembre — publiée 0.4.1 | Edge 158.0.4370.61 : HTTPS, cache, cohérence API/écran et hors-ligne | Contrôles réussis : indices 1 / 2, compteur 1, rechargement hors connexion et proposition acceptée. Fichiers publics comparés au local. |
@@ -81,7 +81,7 @@ Avec Playwright et Edge disponibles : `node tests/pwa-browser.cjs` pour le scén
 
 ## Limites et rendu final
 
-- La série API complète a été rejouée sur **0.4.1 le 16 décembre**. La série complète d’interface reste celle de **0.4** ; **0.4.1** a aussi reçu les 27 tests et les contrôles ciblés. Les résultats ne valent pas certification générale ni validation par l’outil du professeur.
+- Les deux séries complètes **API et interface ont été rejouées sur la version publiée 0.4.1 le 16 décembre**, sans écart. Les 27 tests et les contrôles ciblés du 13 décembre restent documentés. Ces résultats ne valent pas certification générale ni validation par l’outil du professeur.
 - La série API couvre notamment toutes les 1 296 propositions pour **deux secrets fixés** (2 592 couples), pas tous les couples possibles. Ses six contrôles visuels ne sont pas déclarés réussis automatiquement.
 - Les petits écrans automatisés sont des simulations. La relecture complète des captures, les lecteurs d’écran et les autres navigateurs restent non vérifiés. Le cycle PWA complet entre deux publications réelles n’a pas été contrôlé de bout en bout.
 - Les retours croisés sont globalement positifs, sans relevé détaillé de chaque scénario. Une correction fonctionnelle du jeu avec preuve avant/après reste à documenter. Aucun bonus de mutation réalisé.
