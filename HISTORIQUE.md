@@ -2,7 +2,7 @@
 
 [Revenir au README](README.md)
 
-Ce fichier conserve les procédures détaillées, les choix, les étapes et les résultats précédemment réunis dans le README (bilan actualisé le 13 décembre 2026). Ils ont été déplacés le 16 décembre 2026 pour alléger la présentation du projet. Aucun nouveau test ni changement du jeu n’a été effectué pour cette réorganisation.
+Ce fichier conserve les procédures détaillées, les choix, les étapes et les résultats précédemment réunis dans le README (bilan initial du 13 décembre, complété par les essais API du 16 décembre 2026). Ils ont été déplacés le 16 décembre 2026 pour alléger la présentation du projet. Aucun nouveau test ni changement du jeu n’a été effectué pour cette réorganisation.
 
 Les mentions de versions, de limites et de vérifications historiques se lisent à la date indiquée. Le [README](README.md) présente la synthèse pour le rendu ; les rapports des testeurs restent dans leurs dossiers locaux séparés.
 
@@ -150,6 +150,77 @@ Ce scénario est une procédure à exécuter : sa présence dans le README ne co
 Les décisions prises avec Codex seront expliquées ici au fur et à mesure.
 
 ## Vérifications
+
+### Nouvelle série API automatisée du 16 décembre 2026
+
+Sur l’URL publique `https://maissa004.github.io/code-secret/`, le testeur API séparé a rejoué la même série étendue que le 2 décembre, sans modification de la suite ni du jeu. Version affichée mesurée : **0.4.1** ; API **0.2**, Microsoft Edge **158.0.4370.61**, Windows, profil isolé avec service workers bloqués.
+
+**Attendu :** réponses du contrat, indices et transitions conformes pour les cas prévus ; contrôles visuels distincts des succès automatisés. **Observé :** 2 667 cas lancés, **2 661 conformes, 0 écart, 0 sans résultat, 6 contrôles manuels, 0 cas restant**. Exécution terminée ; les six captures H sont conservées pour lecture humaine. Le commit du jeu n’est pas authentifié par le testeur.
+
+Rapport local : `testeur-api/rapports/2026-12-16T09-51-12-749Z-a215fe4b/` (`index.html`, `rapport.json`, captures H01 à H06), hors du dépôt du jeu. L’empreinte de suite est identique à celle du 2 décembre : `ad7709d14453e113221abf58a0747c5ca85270bd7a1280f7dbfbb1c0497fb51f`. La couverture reste celle des cas ciblés et des 1 296 propositions pour deux secrets fixés, pas de tous les couples possibles.
+
+### Tests API manuels du 16 décembre 2026
+
+L’étudiante confirme avoir refait les tests manuels proposés et que tout fonctionne. Ce résultat est **rapporté par l’étudiante**, sans nouvelle exécution manuelle par Codex ni copie des sorties de console. URL proposée : [mode test API](https://maissa004.github.io/code-secret/?test=1), application publiée visée **0.4.1**, API **0.2**. La version affichée, le navigateur et l’appareil n’ont pas été relevés séparément pendant cette reprise manuelle.
+
+Les commandes ci-dessous sont à exécuter **dans cet ordre**, une par une dans la console du navigateur (F12), en attendant la fin de chacune. Le mode `?test=1` attend un démarrage : ce comportement est prévu. Comparer les résultats de console à l’écran lorsque pertinent.
+
+| Étape | Résultat attendu | Observé rapporté |
+| --- | --- | --- |
+| 1. Démarrer avec un code connu | Partie en cours, compteur 0/10, historique vide, code caché | Conforme selon la confirmation globale de l’étudiante. |
+| 2. Envoyer deux couleurs | `lastError.code` vaut `invalid-length` ; compteur toujours 0, historique vide | Conforme selon la confirmation globale de l’étudiante. |
+| 3. Tester les doublons | 1 bien placée, 2 mal placées ; compteur 1, une ligne, erreur précédente effacée | Conforme selon la confirmation globale de l’étudiante. |
+| 4. Envoyer le code exact | Victoire en 2 essais, 4 bien placées et 0 mal placée | Conforme selon la confirmation globale de l’étudiante. |
+| 5. Envoyer un coup après victoire | `lastError.code` vaut `game-finished` ; compteur 2 et historique inchangé | Conforme selon la confirmation globale de l’étudiante. |
+| 6. Recommencer | Partie aléatoire, compteur 0, historique vide | Conforme selon la confirmation globale de l’étudiante. |
+
+**1. Démarrer avec le secret rouge, rouge, bleu, vert :**
+
+```javascript
+await window.codeSecretTest.startGame({
+  secret: ["rouge", "rouge", "bleu", "vert"]
+});
+```
+
+**2. Vérifier le refus d’une proposition incomplète :**
+
+```javascript
+await window.codeSecretTest.submitGuess(["rouge", "bleu"]);
+```
+
+**3. Vérifier les indices avec doublons :**
+
+```javascript
+await window.codeSecretTest.submitGuess(["rouge", "bleu", "rouge", "rouge"]);
+```
+
+**4. Gagner :**
+
+```javascript
+await window.codeSecretTest.submitGuess(["rouge", "rouge", "bleu", "vert"]);
+```
+
+**5. Vérifier le refus après la victoire :**
+
+```javascript
+await window.codeSecretTest.submitGuess(["orange", "orange", "orange", "orange"]);
+```
+
+**6. Démarrer une nouvelle partie aléatoire :**
+
+```javascript
+await window.codeSecretTest.startGame();
+```
+
+Pour lire l’état à tout moment, sans jouer de coup :
+
+```javascript
+window.codeSecretTest.getState();
+```
+
+Après l’étape 6, cette lecture doit montrer `status: "playing"`, `attempts: 0`, `history: []` et les champs `lastGuess`, `lastResult`, `lastError` à `null`. L’exécution de cette lecture facultative n’a pas été confirmée séparément. Pour revenir au jeu normal à démarrage automatique, ouvrir [le lien sans paramètre de test](https://maissa004.github.io/code-secret/).
+
+**Limites :** confirmation globale des six étapes, sans relevé individuel des réponses ni capture de cet essai manuel. Ces étapes ne testent pas toute l’API, une défaite ou le dixième essai. Elles ne valident pas rétroactivement les six contrôles visuels H du rapport automatisé, qui couvrent d’autres situations. Les résultats de décembre ci-dessous gardent leurs dates et versions d’origine.
 
 ### Bilan des tests déjà exécutés — actualisé le 13 décembre 2026
 
@@ -360,7 +431,7 @@ Pour une correction, conserver la preuve du défaut avant modification et le ré
 ## Limites actuelles
 
 - Les résultats portent sur les versions, appareils et cas indiqués ; aucune certification générale n’est revendiquée. Le contrôle avec l’outil du professeur reste non vérifié.
-- Les séries complètes des testeurs API et interface concernent la version publiée 0.4. La version 0.4.1 dispose des 27 tests et des contrôles ciblés navigateur/HTTPS décrits ci-dessus.
+- La série complète API a été rejouée sur la version publiée 0.4.1 le 16 décembre ; la série complète d’interface reste celle de 0.4. La version 0.4.1 dispose aussi des 27 tests et des contrôles ciblés navigateur/HTTPS décrits ci-dessus.
 - Les six contrôles visuels du rapport API ne sont pas automatiquement validés. La lecture complète des captures d’interface, les autres navigateurs, les lecteurs d’écran et toutes les configurations d’appareil ne sont pas couverts.
 - Les essais manuels smartphone et PWA rapportés ne donnent pas tous une date, un modèle, une version de navigateur et un scénario complet. Les simulations ne remplacent pas ces essais réels.
 - Le cycle de mise à jour PWA complet avant/après entre deux publications réelles n’a pas été vérifié de bout en bout ; les simulations locales sont distinguées du site public.
