@@ -67,6 +67,8 @@ Bilan des exécutions existantes, réorganisé le 16 décembre 2026. **Aucun nou
 
 **Essais manuels de l’étudiante :** avec deux couleurs, validation refusée, compteur et historique inchangés (date et version non relevées). Le 13 décembre, sur Samsung Internet / téléphone Samsung, démarrage automatique et possibilité de jouer directement confirmés sur 0.4.1. Des essais antérieurs d’installation et d’ouverture sur ordinateur et téléphone, ainsi qu’un essai hors connexion sur téléphone, ont été rapportés ; leurs dates et versions exactes ne sont pas relevées.
 
+**Essais croisés et extérieurs :** le 16 décembre, l’étudiante rapporte avoir testé les jeux de **deux camarades**, et avoir fait essayer son propre jeu par **un camarade et une personne extérieure**. Les observations détaillées, dates exactes, versions et appareils ne sont pas encore renseignés ; aucun résultat de réussite n’est déduit de cette seule participation. [Trace des essais](HISTORIQUE.md#essais-croisés-et-extérieurs--retour-du-16-décembre-2026).
+
 Les attentes, observations, environnements, chemins des rapports locaux et limites sont conservés dans [le bilan détaillé](HISTORIQUE.md#vérifications). Les deux testeurs sont dans les dossiers voisins `testeur-api` et `testeur-interface`, hors du dépôt du jeu : leurs rapports ne sont pas accessibles depuis GitHub Pages.
 
 Pour relancer les tests du dépôt avec Node.js :
@@ -82,7 +84,7 @@ Avec Playwright et Edge disponibles : `node tests/pwa-browser.cjs` pour le scén
 - La série API complète a été rejouée sur **0.4.1 le 16 décembre**. La série complète d’interface reste celle de **0.4** ; **0.4.1** a aussi reçu les 27 tests et les contrôles ciblés. Les résultats ne valent pas certification générale ni validation par l’outil du professeur.
 - La série API couvre notamment toutes les 1 296 propositions pour **deux secrets fixés** (2 592 couples), pas tous les couples possibles. Ses six contrôles visuels ne sont pas déclarés réussis automatiquement.
 - Les petits écrans automatisés sont des simulations. La relecture complète des captures, les lecteurs d’écran et les autres navigateurs restent non vérifiés. Le cycle PWA complet entre deux publications réelles n’a pas été contrôlé de bout en bout.
-- Le retour sur le jeu d’un camarade et une correction fonctionnelle du jeu avec preuve avant/après restent à documenter. Aucun bonus de mutation réalisé.
+- Les essais sur les jeux de deux camarades et les essais reçus sont rapportés ; leurs observations concrètes restent à préciser pour le bref retour demandé. Une correction fonctionnelle du jeu avec preuve avant/après reste à documenter. Aucun bonus de mutation réalisé.
 
 **J1 :** le tag `jalon-1` conserve la version de remise 0.2 ; il n’est pas déplacé. **J2, 18 décembre 2026 :** préparer la version repérée par `final`, les liens du dépôt et du jeu, la documentation et le retour sur un camarade, puis la vidéo individuelle de **4 à 5 minutes** pour Cyberlearn. Vérifier l’heure et les éléments exacts sur Cyberlearn ; aucun dépôt de remise n’est déclaré effectué ici.
 

@@ -151,6 +151,20 @@ Les décisions prises avec Codex seront expliquées ici au fur et à mesure.
 
 ## Vérifications
 
+### Essais croisés et extérieurs — retour du 16 décembre 2026
+
+L’étudiante indique avoir réalisé les échanges suivants :
+
+| Participation rapportée | Nombre | Ce qui est confirmé |
+| --- | --- | --- |
+| Jeux de camarades essayés par l’étudiante | 2 jeux | Les essais ont eu lieu selon l’étudiante. |
+| Essai du jeu Code secret par un camarade | 1 personne | Le camarade a essayé le jeu selon l’étudiante. |
+| Essai du jeu Code secret par une personne extérieure | 1 personne | La personne extérieure a essayé le jeu selon l’étudiante. |
+
+Il s’agit d’un **retour manuel communiqué le 16 décembre**, pas d’une exécution par Codex ni d’une série automatisée. Les dates exactes des essais, les URL des jeux des camarades, les versions, les appareils, les scénarios et les résultats attendus/observés n’ont pas été renseignés. Aucun nom ni détail personnel n’est ajouté.
+
+Cette trace atteste la participation rapportée aux essais. Elle ne permet pas de conclure à l’absence de défaut ou de dire que tous les tests ont réussi. Pour compléter le bref retour demandé pour le rendu, il reste à noter les observations concrètes sur les deux jeux et les retours reçus sur Code secret.
+
 ### Nouvelle série API automatisée du 16 décembre 2026
 
 Sur l’URL publique `https://maissa004.github.io/code-secret/`, le testeur API séparé a rejoué la même série étendue que le 2 décembre, sans modification de la suite ni du jeu. Version affichée mesurée : **0.4.1** ; API **0.2**, Microsoft Edge **158.0.4370.61**, Windows, profil isolé avec service workers bloqués.
@@ -436,7 +450,7 @@ Pour une correction, conserver la preuve du défaut avant modification et le ré
 - Les essais manuels smartphone et PWA rapportés ne donnent pas tous une date, un modèle, une version de navigateur et un scénario complet. Les simulations ne remplacent pas ces essais réels.
 - Le cycle de mise à jour PWA complet avant/après entre deux publications réelles n’a pas été vérifié de bout en bout ; les simulations locales sont distinguées du site public.
 - Les rapports détaillés des testeurs restent dans les dossiers locaux séparés, hors du dépôt et du site publié.
-- Le retour sur le jeu d’un camarade reste à documenter. Une correction fonctionnelle du jeu avec preuve avant/après n’a pas encore été documentée ; ne pas en inventer pour le rendu. Le bonus de mutation n’a pas été réalisé.
+- Les essais sur les jeux de deux camarades et les essais reçus d’un camarade et d’une personne extérieure sont rapportés au 16 décembre. Les observations détaillées restent à consigner pour le bref retour demandé. Une correction fonctionnelle du jeu avec preuve avant/après n’a pas encore été documentée ; ne pas en inventer pour le rendu. Le bonus de mutation n’a pas été réalisé.
 
 ## Jalons
 
