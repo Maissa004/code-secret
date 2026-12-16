@@ -1,419 +1,87 @@
 # Code secret en couleurs
 
-Projet individuel réalisé dans le cadre du cours Atelier techno à la HEG Genève, avec l’aide de Codex.
+Jeu web solo inspiré du Mastermind, réalisé pour le cours Atelier techno à la HEG Genève avec l’aide de Codex. Version publiée : **0.4.1** (13 décembre 2026) ; contrat API : **0.2**.
 
-## Objectif
+- **Jouer :** [maissa004.github.io/code-secret](https://maissa004.github.io/code-secret/)
+- **Dépôt :** [Maissa004/code-secret](https://github.com/Maissa004/code-secret)
+- **Progression, procédures et preuves détaillées :** [HISTORIQUE.md](HISTORIQUE.md)
 
-Créer un jeu web solo inspiré du Mastermind, puis le publier sur GitHub Pages. Le projet doit fonctionner sur ordinateur et smartphone.
+## Règles et sources
 
-Codex accompagne la création du projet. Les choix, les modifications et les résultats sont relus et vérifiés par l’étudiant.
+- Trouver un code fixe et caché de **quatre couleurs** parmi rouge, bleu, vert, jaune, orange et violet. Les répétitions sont autorisées.
+- Chaque proposition contient quatre couleurs ordonnées et modifiables avant validation. Le joueur dispose de **dix essais**.
+- Une proposition incomplète ou invalide est refusée avec une explication, sans consommer d’essai ni modifier l’historique. Chaque proposition valide consomme un essai et reste visible avec ses indices.
+- Les indices comptent d’abord les couleurs bien placées, puis les couleurs présentes ailleurs parmi les occurrences restantes. Chaque occurrence compte une seule fois ; les indices ne désignent pas les positions.
+- Quatre bien placées donnent la victoire, **même au dixième essai**. Dix propositions incorrectes donnent la défaite ; les propositions sont ensuite bloquées dans les deux cas.
+- Après une défaite uniquement, le code est révélé avec ses noms. « Nouvelle partie » masque la solution, vide les essais et l’historique, puis tire un nouveau code. Le même code peut revenir par hasard.
 
-## Sources de référence
+Références du professeur : *Projet — Code secret en couleurs*, édition 2.2 et annexe **code-couleurs-1.0** ; *API commune de test*, contrat **0.2**, édition Google 1.5 ; ateliers 4, 7 et 8 pour le démarrage et les tests.
 
-- « Projet — Code secret en couleurs, inspiré du Mastermind », édition 2.2.
-- Annexe des règles communes : `code-couleurs-1.0`.
-- « API commune de test — Code secret en couleurs », contrat 0.2.
-- « Atelier 4 du 11 novembre 2026 — Démarrer et vérifier le Code secret ».
+La révélation après défaite est une évolution autorisée par le professeur selon le retour de l’étudiante du 18 novembre. Elle diffère de l’interdiction initiale de révélation indépendante du contrat écrit ; aucun secret ni méthode de révélation n’a été ajouté à l’API commune.
 
-L’annexe du projet fait référence pour les règles. Le contrat 0.2 fait référence pour le comportement de l’API.
+## Jouer et utiliser la PWA
 
-## Règles du jeu
+En local, ouvrir `index.html` : aucune compilation nécessaire. En ligne, cliquer sur la palette pour remplir les positions ; pour corriger, sélectionner une position puis une couleur. « Effacer » vide la sélection sans consommer d’essai. Les boutons s’utilisent aussi avec Tab, Entrée et Espace.
 
-- Le programme choisit un code secret de quatre couleurs parmi : rouge, bleu, vert, jaune, orange et violet.
-- Les répétitions sont autorisées. Le code reste fixe et caché pendant la partie.
-- Le joueur dispose de dix essais pour trouver le code.
-- Chaque proposition contient quatre couleurs ordonnées, modifiables avant validation.
-- Une proposition incomplète ou contenant une couleur interdite est refusée avec une explication. Elle ne consomme aucun essai et ne modifie pas l’historique.
-- Chaque proposition valide consomme un essai et reste visible avec ses indices.
-- Les indices indiquent le nombre de couleurs bien placées et le nombre de couleurs présentes mais mal placées, sans préciser leurs positions.
-- Les couleurs bien placées sont comptées en premier. Chaque occurrence ne compte qu’une fois.
-- Quatre couleurs bien placées donnent la victoire, même au dixième essai.
-- Après dix essais sans victoire, la partie est perdue.
-- Après cette défaite uniquement, le code secret est révélé avec les couleurs et leurs noms. Une nouvelle partie masque la solution précédente.
-- Après la fin, aucune proposition ne modifie la partie.
-- Une nouvelle partie choisit un code au hasard et remet à zéro les essais, l’historique et les indices. Le même code peut être tiré à nouveau par hasard.
+Pour installer le jeu, ouvrir le lien normal en HTTPS et utiliser « Installer le jeu » lorsque le navigateur le propose. Après une première visite connectée et le message **« Le jeu est prêt à être utilisé hors connexion. »**, le jeu normal peut être rechargé hors ligne. L’installation dépend du navigateur ; l’ouverture directe du fichier local n’active pas la PWA.
 
-## Utilisation et accès
+Le bandeau **« Mettre à jour »** laisse le joueur choisir quand recharger : cette action recommence la partie. Les fichiers publics sont mis en cache ; ni le secret ni l’historique ne sont sauvegardés. Fermer ou recharger recommence une partie. Le mode API nécessite une connexion et contourne le cache.
 
-Version **0.4.1 publiée le 13 décembre 2026** (code `09735d6`). Les fichiers HTTPS, l’API et le fonctionnement PWA ont été vérifiés dans Edge. L’étudiante a également confirmé le démarrage automatique et la possibilité de jouer directement dans Samsung Internet avec le lien normal.
+## Choix réalisés avec Codex
 
-Version précédente : version 0.4 avec PWA, publiée sur GitHub Pages le 25 novembre 2026 (code PWA `698ce4b`). Le design lilas/violet et la palette commune sont conservés. La version 0.2 publiée pour `jalon-1` reste identifiable dans Git. La version de l’application est distincte de la version du contrat API (0.2).
+- **HTML, CSS et JavaScript sans framework**, pour une application simple à comprendre et compatible avec GitHub Pages, sans serveur applicatif.
+- **Un moteur et un état partagés** par l’interface et l’API, afin de conserver les mêmes règles et de vérifier leur cohérence.
+- **Une palette commune** plutôt que quatre listes déroulantes : sélection directe, correction ciblée, noms des couleurs et repère de position active conservés.
+- **Fond lilas pastel, textes violets, cartes blanches et planète bleue**, selon la maquette approuvée. Historique à côté du jeu et règles dessous ; sur petit écran : jeu, historique, règles.
+- Conservation des tests existants lors des évolutions. Codex aide à développer et vérifier ; l’étudiante relit les choix et réalise des essais manuels. [Détail des décisions](HISTORIQUE.md#choix-du-projet).
 
-- Lancement local : ouvrir `index.html` dans un navigateur (double-clic sur le fichier). Aucune installation ni compilation n’est nécessaire pour jouer.
-- Dépôt GitHub : [Maissa004/code-secret](https://github.com/Maissa004/code-secret).
-- Application GitHub Pages : [jouer à Code secret](https://maissa004.github.io/code-secret/).
-- Mode API : [ouvrir le jeu avec `?test=1`](https://maissa004.github.io/code-secret/?test=1), puis utiliser la console comme indiqué dans « Essayer l’API dans le navigateur ».
+Organisation : `engine.js` contient les règles, `script.js` relie l’interface et l’API, `index.html` et `style.css` définissent la présentation. `pwa.js`, `service-worker.js`, le manifeste et les icônes assurent la PWA ; `tests/` contient les vérifications du dépôt.
 
-GitHub Pages publie la racine de la branche `main`. Les prochains envois sur cette branche déclencheront la mise à jour du site. Le tag `jalon-1` identifie la version de remise de J1 ; il n’est pas déplacé lors des modifications suivantes.
+## Accéder à l’API
 
-L’interface affiche les règles, les essais et les indices. Les noms accompagnent les couleurs. Pour jouer :
+Ouvrir [le mode test `?test=1`](https://maissa004.github.io/code-secret/?test=1), puis la console du navigateur (F12). Ce mode attend un démarrage ; le lien normal lance une partie automatiquement et n’expose pas `window.codeSecretTest`.
 
-1. Cliquer sur les couleurs de la palette commune : elles remplissent les positions vides de gauche à droite.
-2. Pour corriger une position, cliquer sur cette position puis sur une couleur. La position active est entourée et indiquée par un texte.
-3. Cliquer sur « Valider la proposition ». « Effacer » vide les quatre positions sans consommer d’essai.
+L’API propose `getConfig()`, `startGame(options?)`, `submitGuess(guess)` et `getState()`. Attendre chaque opération asynchrone avant la suivante. Exemple reproductible :
 
-Les boutons natifs s’utilisent aussi avec Tab, puis Entrée ou Espace. Sur ordinateur, l’historique est à droite du jeu et les règles en dessous. Sur petit écran, l’ordre est jeu, historique, règles. L’étudiante a effectué des essais sur téléphone Samsung avec Samsung Internet ; les résultats rapportés et leurs limites figurent dans les vérifications manuelles ci-dessous. Les petits écrans automatisés restent des simulations, distinctes de ces essais réels.
+```javascript
+await window.codeSecretTest.startGame({secret: ["rouge", "rouge", "bleu", "vert"]});
+await window.codeSecretTest.submitGuess(["rouge", "bleu", "rouge", "rouge"]);
+window.codeSecretTest.getState();
+```
 
-### Installer et utiliser la PWA
+**Attendu :** `status: "playing"`, `attempts: 1`, un essai dans l’historique, `lastError: null` et `lastResult: {wellPlaced: 1, misplaced: 2}`. L’écran doit montrer les mêmes indices. Cet exemple décrit une procédure ; les résultats exécutés sont recensés ci-dessous. Pour jouer normalement, retirer `?test=1`.
 
-1. Ouvrir [le jeu en ligne](https://maissa004.github.io/code-secret/) dans Edge, en mode normal (sans `?test=1`). Attendre le message **« Le jeu est prêt à être utilisé hors connexion. »** après la première visite avec connexion.
-2. Cliquer sur **« Installer le jeu »** quand Edge propose cette action, puis confirmer dans la fenêtre du navigateur. L’icône représente la planète bleue sur fond lilas. L’installation reste un choix du joueur ; le jeu fonctionne aussi dans un onglet.
-3. Ouvrir l’application depuis son icône. Le manifeste prévoit une fenêtre dédiée, sans les commandes habituelles d’un onglet.
-4. Après préparation du cache, le mode normal peut être rechargé et joué sans connexion. Une première visite entièrement hors ligne ne peut pas télécharger le jeu.
+## Tests déjà exécutés
 
-L’installation et le hors-ligne nécessitent une origine sécurisée (HTTPS sur GitHub Pages ou serveur local de développement sur localhost). Le double-clic sur `index.html` reste possible pour jouer, mais n’active pas la PWA. Si le bouton d’installation n’apparaît pas, vérifier que le site est ouvert en ligne, hors navigation privée, et que l’application n’est pas déjà installée ; sa disponibilité dépend du navigateur.
+Bilan des exécutions existantes, réorganisé le 16 décembre 2026. **Aucun nouveau test n’a été lancé pour cette modification documentaire.**
 
-**Mises à jour :** lorsqu’une nouvelle version est téléchargée, un bandeau propose **« Mettre à jour »**. Il ne recharge pas automatiquement une partie en cours. Le clic active la nouvelle version et recharge le jeu : la partie recommence. Il est possible de terminer sa partie avant de cliquer. Les anciens caches de ce projet sont ensuite supprimés ; les caches d’autres sites ou projets ne sont pas touchés.
+| Date / application | Type et résultat attendu | Observé |
+| --- | --- | --- |
+| 2 décembre — publiée 0.4, API 0.2 | Testeur API, Edge 158.0.4370.33 / Windows : réponses et transitions attendues | **2 661 cas conformes**, 0 écart, 0 sans résultat ; **6 contrôles visuels « manuel »** parmi 2 667 cas lancés. |
+| 9 décembre — publiée 0.4 | Playwright, Edge 158.0.4370.61 / Windows : actions visibles et affichages attendus | **21 parcours réussis**, 0 écart et 0 non vérifié ; **43 captures**. Sélection, correction, refus, indices, fins de partie, redémarrage, clavier et écrans simulés 320/390 px. |
+| 13 décembre — locale 0.4.1 | Node.js : moteur, DOM et cache simulés conformes | **27 tests réussis, 0 échec.** |
+| 13 décembre — locale 0.4.1 | Edge 158.0.4370.61 : PWA, API, clavier, correction, mise à jour et petit écran | Contrôles réussis ; mise à jour vers 0.4.2 **simulée localement**. |
+| 13 décembre — publiée 0.4.1 | Edge 158.0.4370.61 : HTTPS, cache, cohérence API/écran et hors-ligne | Contrôles réussis : indices 1 / 2, compteur 1, rechargement hors connexion et proposition acceptée. Fichiers publics comparés au local. |
 
-**Parties :** seuls les fichiers publics de l’application sont mis en cache. Le code secret et l’historique restent en mémoire, sans sauvegarde persistante ; fermer ou recharger le jeu démarre une nouvelle partie.
+**Essais manuels de l’étudiante :** avec deux couleurs, validation refusée, compteur et historique inchangés (date et version non relevées). Le 13 décembre, sur Samsung Internet / téléphone Samsung, démarrage automatique et possibilité de jouer directement confirmés sur 0.4.1. Des essais antérieurs d’installation et d’ouverture sur ordinateur et téléphone, ainsi qu’un essai hors connexion sur téléphone, ont été rapportés ; leurs dates et versions exactes ne sont pas relevées.
 
-**API :** ouvrir [le mode test](https://maissa004.github.io/code-secret/?test=1) avec une connexion. Ce mode ne prépare pas la PWA et contourne le cache du jeu, y compris pour ses ressources, afin d’utiliser la version réseau. Il n’est pas disponible hors connexion. Les quatre fonctions et le moteur du jeu restent inchangés.
+Les attentes, observations, environnements, chemins des rapports locaux et limites sont conservés dans [le bilan détaillé](HISTORIQUE.md#vérifications). Les deux testeurs sont dans les dossiers voisins `testeur-api` et `testeur-interface`, hors du dépôt du jeu : leurs rapports ne sont pas accessibles depuis GitHub Pages.
 
-Documentation technique utilisée : [manifeste web](https://web.dev/learn/pwa/web-app-manifest), [service workers](https://web.dev/learn/pwa/service-workers) et [mises à jour](https://web.dev/learn/pwa/update).
-
-### Organisation des fichiers
-
-- `index.html` : structure et textes de la page.
-- `style.css` : apparence et adaptation à la largeur de l’écran.
-- `engine.js` : règles, validation, calcul des indices et état de la partie.
-- `script.js` : sélection des couleurs, affichage et API de test.
-- `planet.svg` : petit logo de planète bleue avec anneau, utilisé aussi comme icône d’onglet.
-- `manifest.webmanifest` : nom, icônes, couleurs, portée et lancement de la PWA.
-- `icons/` : déclinaisons PNG du logo existant (192, 512 et 180 pixels).
-- `pwa.js` : proposition d’installation, état hors ligne et application d’une mise à jour.
-- `service-worker.js` : cache versionné des fichiers et exclusion du mode API.
-- `tests/engine.test.cjs` : tests automatisés du moteur.
-- `tests/interface.test.cjs` : tests de l’interface et de son lien avec l’API en DOM simulé (sans rendu de navigateur).
-- `tests/pwa.test.cjs` : manifeste, icônes et comportement du cache en environnement simulé.
-- `tests/dark-mode-browser.cjs` : comparaison du rendu des couleurs en clair et avec assombrissement Chromium demandé ; ne remplace pas un essai Samsung Internet.
-- `tests/pwa-browser.cjs` : scénario optionnel dans Edge automatisé avec un profil temporaire, si Playwright et Edge sont disponibles.
-- `tests/pwa-published.cjs` : contrôle volontaire du site HTTPS publié (installabilité, API et rechargement hors ligne), avec les mêmes outils et un profil temporaire.
-
-Avec Node.js disponible, lancer les tests depuis le dossier du projet :
+Pour relancer les tests du dépôt avec Node.js :
 
 ```sh
 node --test tests/engine.test.cjs tests/interface.test.cjs tests/pwa.test.cjs
 ```
 
-Le test de navigateur optionnel se lance avec `node tests/pwa-browser.cjs` (Playwright doit être accessible à Node.js et Edge installé). Il sert lui-même un aperçu local sous `/code-secret/`, simule une version suivante uniquement en mémoire, puis ferme le navigateur et le serveur. Il n’utilise pas le profil Edge personnel. Ces outils sont des dépendances de vérification, pas des dépendances du jeu publié.
+Avec Playwright et Edge disponibles : `node tests/pwa-browser.cjs` pour le scénario local et `node tests/pwa-published.cjs` pour le site HTTPS. Ces scripts utilisent des profils temporaires et ne constituent pas une installation native manuelle. [Procédures et maintenance PWA](HISTORIQUE.md#installer-et-utiliser-la-pwa).
 
-## API commune de test
+## Limites et rendu final
 
-L’API est implémentée pour le contrat 0.2. Sur l’application publiée 0.4, le testeur API a terminé 2 661 cas automatisés conformes le 2 décembre 2026 ; six contrôles visuels sont restés marqués « manuel ». Un contrôle API ciblé a aussi réussi sur la version publiée 0.4.1 le 13 décembre. Ces résultats portent sur les cas et versions effectivement testés, sans certifier toutes les utilisations possibles ni le testeur du professeur.
+- Les séries complètes API et interface concernent **0.4** ; **0.4.1** a reçu les 27 tests et les contrôles ciblés décrits ci-dessus. Les résultats ne valent pas certification générale ni validation par l’outil du professeur.
+- La série API couvre notamment toutes les 1 296 propositions pour **deux secrets fixés** (2 592 couples), pas tous les couples possibles. Ses six contrôles visuels ne sont pas déclarés réussis automatiquement.
+- Les petits écrans automatisés sont des simulations. La relecture complète des captures, les lecteurs d’écran et les autres navigateurs restent non vérifiés. Le cycle PWA complet entre deux publications réelles n’a pas été contrôlé de bout en bout.
+- Le retour sur le jeu d’un camarade et une correction fonctionnelle du jeu avec preuve avant/après restent à documenter. Aucun bonus de mutation réalisé.
 
-L’ouverture de l’application avec `?test=1` expose `window.codeSecretTest`, avec les fonctions suivantes :
+**J1 :** le tag `jalon-1` conserve la version de remise 0.2 ; il n’est pas déplacé. **J2, 18 décembre 2026 :** préparer la version repérée par `final`, les liens du dépôt et du jeu, la documentation et le retour sur un camarade, puis la vidéo individuelle de **4 à 5 minutes** pour Cyberlearn. Vérifier l’heure et les éléments exacts sur Cyberlearn ; aucun dépôt de remise n’est déclaré effectué ici.
 
-- `getConfig()` : lire la configuration.
-- `startGame(options?)` : démarrer ou recommencer une partie, avec un code aléatoire ou imposé pour les tests.
-- `submitGuess(guess)` : envoyer une proposition.
-- `getState()` : lire l’état de la partie.
-
-L’API et l’interface utilisent le même moteur et la même partie. Sans `?test=1`, l’objet de test n’est pas exposé et une partie aléatoire démarre automatiquement. Avec ce paramètre, le jeu attend un démarrage (`not-started`). Le bouton « Nouvelle partie » permet aussi de démarrer.
-
-Pour l’accès local, ajouter `?test=1` après `index.html` dans l’adresse du navigateur. Le code imposé par `startGame({ secret: [...] })` reste caché pendant la partie et n’est jamais inclus dans l’état retourné. Il apparaît dans l’interface uniquement après une défaite, conformément à l’évolution autorisée par le professeur et rapportée par l’étudiant le 18 novembre 2026.
-
-Cette autorisation fait évoluer le comportement visuel par rapport au contrat écrit initial qui excluait la révélation indépendante du code. Les quatre méthodes et le format des états de l’API restent inchangés : aucun champ `secret` ou `solution`, ni méthode de révélation, n’est ajouté à `window.codeSecretTest`. La compatibilité avec l’outil de test du professeur reste à vérifier ; ne pas annoncer une conformité complète sur la seule base des tests locaux.
-
-Le détail des formats, des états et des erreurs est défini dans le contrat 0.2.
-
-### Essayer l’API dans le navigateur
-
-1. Ouvrir le jeu, ajouter `?test=1` après `index.html` dans la barre d’adresse, puis appuyer sur Entrée : l’adresse se termine par `index.html?test=1`.
-2. Ouvrir les outils de développement avec F12, puis l’onglet **Console**.
-3. Exécuter les commandes suivantes une par une, en attendant le résultat de chacune :
-
-```javascript
-// Vérifier l’accès à l’API : résultat attendu "0.2".
-window.codeSecretTest.version;
-
-// Démarrer une partie avec un code connu pour rendre le test reproductible.
-await window.codeSecretTest.startGame({
-  secret: ["rouge", "rouge", "bleu", "vert"]
-});
-
-// Envoyer une proposition et observer la mise à jour de l’écran.
-await window.codeSecretTest.submitGuess(
-  ["rouge", "bleu", "rouge", "rouge"]
-);
-
-// Relire l’état sans le modifier.
-window.codeSecretTest.getState();
-```
-
-Résultat attendu : `status` vaut `"playing"`, `attempts` vaut `1`, l’historique contient une proposition et `lastResult` vaut `{ wellPlaced: 1, misplaced: 2 }`. `lastError` vaut `null`. L’écran doit afficher le même essai et les mêmes indices : **1 bien placée et 2 mal placées**.
-
-Le paramètre `?test=1` active l’accès à l’API ; il ne lance aucun test automatiquement. Recharger la page sans ce paramètre pour revenir au mode normal. Si l’adresse contient déjà des paramètres, ajouter `&test=1` au lieu d’un second `?`.
-
-Ce scénario est une procédure à exécuter : sa présence dans le README ne constitue pas une preuve de réussite. Noter ensuite le résultat réellement observé, la version et le navigateur utilisés dans les vérifications.
-
-## Choix du projet
-
-### Décisions établies
-
-- Développer d’abord en local, puis publier sur GitHub Pages.
-- Avancer par petites modifications pour pouvoir comprendre et vérifier chaque étape.
-- Utiliser le même moteur pour l’interface et l’API afin de garantir des règles et des résultats cohérents.
-- Conserver une documentation courte et actualisée.
-- Utiliser HTML, CSS et JavaScript sans framework : aucune compilation n’est nécessaire et les fichiers restent faciles à lire.
-- Séparer le moteur de l’affichage pour vérifier les règles indépendamment et partager une seule partie avec l’API.
-- À partir de la version 0.3, remplacer les quatre listes par une palette commune de six boutons colorés avec leurs noms : moins de répétitions visuelles et une sélection directe. La position à modifier reste explicite et accessible au clavier.
-- Appliquer la première maquette choisie par l’étudiant : fond lilas pastel, textes et boutons violets, cartes blanches et planète bleue. Conserver exactement les six couleurs du jeu. Les maquettes rose et violet lavande n’ont pas été retenues.
-- Placer l’historique à côté du jeu et les règles en bas, avec une seule colonne sur petit écran.
-- Afficher automatiquement la solution uniquement après une défaite au dixième essai, selon l’accord du professeur rapporté par l’étudiant le 18 novembre 2026. Les indices, les dix essais et la priorité à la victoire restent inchangés.
-
-### Choix encore ouverts
-
-- Ajustements de l’interface après les premiers essais de l’étudiant.
-- Approfondir le confort et l’accessibilité sur d’autres appareils ; distinguer les essais manuels Samsung déjà rapportés des petits écrans simulés.
-- Compléter si nécessaire le relevé des essais manuels PWA (version, appareil et navigateur exacts). Les confirmations antérieures ne sont pas une vérification d’installation native de la version 0.4.1.
-
-Les décisions prises avec Codex seront expliquées ici au fur et à mesure.
-
-## Vérifications
-
-### Bilan des tests déjà exécutés — actualisé le 13 décembre 2026
-
-Cette mise à jour rassemble des résultats existants : **aucun nouveau test n’a été exécuté et aucun fichier du jeu n’a été modifié pour cette actualisation du README**. Les rapports locaux des deux testeurs ont été relus. Leurs versions et leurs portées restent distinctes.
-
-| Date et version testée | Type / environnement | Résultat attendu | Résultat réellement observé |
-| --- | --- | --- | --- |
-| 2 décembre 2026 — application publiée 0.4, API 0.2 | Testeur API séparé, Playwright et Edge 158.0.4370.33, Windows | Réponses et transitions conformes aux attentes de chaque cas | 2 667 cas lancés : **2 661 conformes**, 0 écart, 0 sans résultat ; **6 contrôles visuels marqués « manuel »**, non comptés comme réussis automatiquement. |
-| 9 décembre 2026 — application publiée 0.4 | Testeur d’interface séparé, Playwright et Edge 158.0.4370.61, Windows, avec fenêtre | Actions visibles suivies des affichages attendus | **21 parcours réussis**, 0 écart, 0 non vérifié, 0 non lancé ; **43 captures** conservées. Une exécution sans fenêtre a également terminé les 21 parcours sans écart. |
-| 13 décembre 2026 — application locale 0.4.1 | Node.js : moteur, DOM simulé et cache simulé | Préserver les règles, les interactions simulées et la PWA | **27 tests réussis, 0 échec**, avec `node --test tests/engine.test.cjs tests/interface.test.cjs tests/pwa.test.cjs`. |
-| 13 décembre 2026 — application locale 0.4.1 | Navigateur réel automatisé, Edge 158.0.4370.61, Windows | Cache, hors-ligne, API, clavier, sélection/correction et mise à jour volontaire | Tous les contrôles de `tests/pwa-browser.cjs` ont réussi ; aucune exception JavaScript. Mise à jour **simulée localement** de 0.4.1 vers 0.4.2, pas une publication de 0.4.2. |
-| 13 décembre 2026 — application publiée 0.4.1 | Navigateur réel automatisé, Edge 158.0.4370.61, profil temporaire | Version attendue en HTTPS, cache prêt, API cohérente avec l’écran et jeu hors connexion | `tests/pwa-published.cjs` réussi : portée `/code-secret/`, aucun blocage d’installabilité signalé, indices 1 bien placée / 2 mal placées et compteur 1 ; rechargement hors connexion et proposition acceptée. Installation native non effectuée par Codex. |
-
-Le contenu HTML, CSS et service worker servi par HTTPS a été comparé aux fichiers locaux après normalisation des fins de ligne Windows/Unix. Aucun tag de remise n’a été déplacé. Les séries complètes API et interface de décembre ont été exécutées sur **0.4**, pas intégralement rejouées sur **0.4.1** ; les contrôles ciblés et les 27 tests du 13 décembre couvrent cette dernière version.
-
-#### Testeur API — cas couverts et limites
-
-L’outil appelle l’API de la page publique sans importer le moteur : accès avec/sans `?test=1`, configuration, démarrages valides et invalides, refus et priorité des erreurs, calcul des indices avec doublons, victoire dont le dixième essai, défaite, blocage après la fin, redémarrage et isolation des copies de données.
-
-La partie étendue vérifie **les 1 296 propositions pour chacun de deux secrets fixés**, soit 2 592 couples, en plus des scénarios ciblés. Elle ne couvre pas tous les 1 296 × 1 296 couples, ne certifie pas statistiquement le hasard et ne teste pas le hors-ligne PWA. Les six contrôles visuels du rapport API restent « manuel » ; le rapport d’interface ultérieur apporte ses propres preuves sans changer rétroactivement ces statuts.
-
-Preuve conservée hors du dépôt du jeu : `testeur-api/rapports/2026-12-02T10-30-14-589Z-a215fe4b/` (fichiers `index.html` et `rapport.json`). Le dossier `testeur-api` est voisin de `code secret` en local ; ce chemin n’est pas un lien public GitHub.
-
-#### Testeur d’interface — parcours couverts et limites
-
-Le testeur joue avec les commandes visibles : ouverture normale, démarrage par « Nouvelle partie » en mode test, sélection de quatre couleurs dans l’ordre, correction d’une seule position, effacement, refus avec zéro à trois couleurs puis coup complet accepté, indices, doublons, conservation des essais, victoire au premier et au dixième essai, défaite et révélation, blocage après la fin, redémarrage dans les trois situations et clavier avec Tab / Entrée / Espace.
-
-Les deux parcours à **320 × 800** et **390 × 800** utilisent des événements tactiles simulés : sélection, correction, ordre des couleurs, indices et disposition jeu / historique / règles. Aucun débordement horizontal ni chevauchement couleur/indice n’a été détecté dans ces parcours. Pour les cas à secret connu, seul `startGame` prépare la partie ; les propositions sont ensuite jouées avec les boutons, sans appel API `submitGuess`.
-
-Preuve conservée hors du dépôt du jeu : `testeur-interface/rapports/2026-12-09T10-17-38-673Z-9dde8e/` (rapport HTML, JSON et 43 captures). Le dossier `testeur-interface` est voisin de `code secret` en local et n’est pas publié avec le jeu. Les captures doivent rester consultables avec leur rapport ; une relecture complète du confort visuel, un lecteur d’écran, les autres navigateurs et un téléphone physique ne sont pas couverts par cette série automatisée. Aucun bonus de mutation n’a été réalisé.
-
-#### Essais manuels rapportés par l’étudiante
-
-| Contexte | Attendu | Observé rapporté | Portée / limites |
-| --- | --- | --- | --- |
-| Proposition de deux couleurs puis validation, avant la création du testeur d’interface | Refus sans consommer d’essai ni ajouter une ligne | Refus confirmé ; compteur inchangé et historique inchangé | Test manuel réussi selon l’étudiante ; date exacte, version et appareil de cet essai non relevés. |
-| Essais PWA antérieurs sur Samsung / Samsung Internet et Edge / Windows | Accès au jeu depuis une icône ; utilisation hors connexion après préparation | L’étudiante avait confirmé l’ajout ou l’installation, l’ouverture du jeu et un essai hors connexion sur téléphone ; installation aussi confirmée sur ordinateur | Retours manuels antérieurs, version exacte et dates non relevées. Ne pas les présenter comme une installation de la version 0.4.1 ni comme une exécution par Codex. |
-| 13 décembre 2026 — lien normal publié, version 0.4.1, Samsung Internet sur téléphone Samsung | Partie démarrée automatiquement, choix des couleurs disponible | Version 0.4.1 affichée ; possibilité de jouer directement confirmée, sans cliquer sur « Nouvelle partie » | Démarrage normal confirmé ; ce retour ne détaille pas une partie complète sur cette version. Modèle exact et version de Samsung Internet non renseignés. |
-
-### Version 0.4 — PWA (25 novembre 2026)
-
-Périmètre réalisé : installation proposée par le navigateur, icônes planète, jeu normal hors connexion après une première visite et mise à jour sur action du joueur. Aucun changement de `engine.js` ou `script.js`. Version avant modification : `429049f`, 21 tests existants réussis.
-
-Après ajout : **27 tests automatisés Node.js réussis, 0 échec**, dont les 21 tests existants conservés. Six nouveaux tests vérifient le manifeste et les dimensions PNG, le cache complet, l’activation limitée aux caches du projet, le nettoyage d’une installation échouée, le contournement du cache en mode API et l’activation d’une mise à jour sur message explicite.
-
-Des essais réels automatisés ont également été exécutés dans **Microsoft Edge 158.0.4370.33 sur Windows**, avec un profil temporaire distinct du profil de l’étudiant et un serveur local sous `/code-secret/` :
-
-| Scénario | Attendu | Observé |
-| --- | --- | --- |
-| Manifeste et installabilité | Manifeste lisible et pas de blocage signalé par Edge | Conforme ; aucune erreur d’installabilité retournée |
-| Rechargement hors ligne après préparation | Page, styles et palette disponibles ; proposition incomplète refusée sans essai et proposition complète acceptée | Conforme dans Edge |
-| Mode API sans connexion | Aucun ancien mode test servi depuis le cache | Navigation refusée hors ligne, comme prévu |
-| Mode API en ligne après activation du cache | Secret imposé rouge/rouge/bleu/vert, proposition rouge/bleu/rouge/rouge : 1 bien placée, 2 mal placées et un essai visible | Conforme dans Edge |
-| Boutons au clavier | Sélection d’une position avec Entrée puis couleur avec Espace | Conforme dans Edge |
-| Mise à jour simulée 0.4.0 → 0.4.1 | Bandeau sans perte de la saisie ; clic pour recharger ; nouveau cache utilisé hors ligne et ancien cache supprimé | Conforme dans Edge ; simulation en mémoire, pas une version publiée |
-| Fenêtre de 390 × 844 pixels et fenêtre ordinateur | Aucun débordement horizontal sur petit écran, contenu lisible et aucune exception JavaScript | Conforme ; captures inspectées |
-
-Limites au moment de ce contrôle automatisé du 25 novembre : la détection d’installabilité n’est pas une installation native complète, et Codex n’a pas effectué cette installation. Les retours manuels ultérieurs sur ordinateur et téléphone figurent dans le bilan ci-dessus. Le cycle de mise à jour de ce test utilise un serveur local, pas deux déploiements publics.
-
-**Maintenance :** incrémenter `APP_VERSION` dans `service-worker.js` à chaque changement d’un fichier précaché et actualiser `APP_FILES` si nécessaire. Sans cela, les joueurs ayant déjà le cache pourraient garder les anciens fichiers. Garder le nom `service-worker.js`. La liste ne contient ni README, ni conversations, ni état de partie.
-
-**Publication vérifiée :** le [déploiement de `698ce4b`](https://github.com/Maissa004/code-secret/actions/runs/45694251455) s’est terminé avec succès. Le scénario `node tests/pwa-published.cjs` a ensuite été exécuté sur `https://maissa004.github.io/code-secret/` dans Edge 158.0.4370.33 :
-
-- page `VERSION 0.4`, service worker actif avec la portée exacte `/code-secret/` et cache prêt ;
-- aucun blocage d’installabilité signalé par Edge ;
-- mode API en ligne : secret imposé rouge/rouge/bleu/vert puis proposition rouge/bleu/rouge/rouge, avec 1 bien placée, 2 mal placées et 1 essai à l’écran ;
-- après passage du navigateur de test hors ligne, rechargement de la page publiée réussi et proposition valide acceptée (1 essai et une entrée d’historique).
-
-Ces contrôles publics ont réussi. L’installation native sur le bureau n’a pas été effectuée par Codex ; le cycle de mise à jour entre deux véritables publications reste à vérifier. Le test public peut être relancé volontairement avec Playwright et Edge disponibles ; il ne modifie pas le dépôt ni une partie de l’étudiant.
-
-### Retour manuel sur l’API — version publiée 0.3 (25 novembre 2026)
-
-L’étudiant rapporte que les scénarios API proposés dans la conversation semblent fonctionner avec le nouveau design. Version visée : application 0.3 publiée depuis `main` (code du design `9216766`, dernière publication documentée `7140176`, qui ne change que la documentation). URL utilisée pour les essais proposés : [mode test API](https://maissa004.github.io/code-secret/?test=1).
-
-Type : **tests manuels rapportés par l’étudiant**, sans nouvelle exécution par Codex. Environnement confirmé par l’étudiant : **Microsoft Edge sur un ordinateur Windows**. Les versions exactes d’Edge et de Windows ainsi que les valeurs détaillées retournées par la console ne sont pas renseignées. La confirmation est globale, pas un relevé individuel de chaque commande.
-
-| Scénario proposé | Résultat attendu | Résultat observé rapporté | Statut |
-| --- | --- | --- | --- |
-| `startGame` avec le secret rouge, rouge, bleu, vert | Partie en cours, 0 essai et historique vide | Retour global de fonctionnement ; état exact non fourni | Fonctionnel selon l’étudiant, détail non relevé |
-| `submitGuess` avec rouge, bleu, rouge, rouge | 1 essai ; 1 bien placée et 2 mal placées | Retour global de fonctionnement ; valeurs exactes non fournies | Fonctionnel selon l’étudiant, détail non relevé |
-| `submitGuess` avec seulement rouge, bleu, vert | Refus `invalid-length` ; compteur à 1 et historique inchangé | Retour global de fonctionnement ; erreur et compteur non relevés individuellement | Fonctionnel selon l’étudiant, détail non relevé |
-| `submitGuess` avec rouge, rouge, bleu, vert après les étapes précédentes | Victoire en 2 essais ; 4 bien placées et 0 mal placée | Retour global de fonctionnement ; état exact non fourni | Fonctionnel selon l’étudiant, détail non relevé |
-| Lire `getState()` | État consultable sans jouer de coup ; après cette séquence, `status` à `won` et `attempts` à 2 | Utilité de la commande expliquée ; résultat de lecture non communiqué séparément | Exécution individuelle non confirmée |
-
-Portée : ce retour complète les 21 tests automatisés existants et apporte une première confirmation manuelle de fonctionnement. Il ne constitue pas une preuve de conformité de toute l’API. Ce paragraphe conserve le retour du 25 novembre : les vérifications plus récentes de l’API, du clavier, du smartphone et de la PWA sont présentées dans le bilan de décembre ci-dessus.
-
-### Version 0.3 — design et palette commune (25 novembre 2026)
-
-Changement d’interface demandé après validation d’une maquette. Le moteur `engine.js`, le calcul des indices, la limite de dix essais et les méthodes de l’API ne sont pas modifiés. Le tag `jalon-1` est conservé.
-
-- Avant modification : **19 tests réussis, 0 échec**, sur le code `dc12ee8`.
-- Après modification : **21 tests réussis, 0 échec**, avec Node.js. Les 16 tests du moteur sont conservés sans changement. Le test de saisie de l’interface utilise désormais les pastilles au lieu des listes. Deux nouveaux tests portent sur la sélection commune et la correction d’une position.
-
-| Vérification automatisée | Résultat attendu | Résultat observé |
-| --- | --- | --- |
-| Remplir les positions avec la palette, y compris une couleur répétée | Quatre couleurs ordonnées, aucun essai avant validation | Conforme en DOM simulé |
-| Cliquer sur une position remplie puis choisir une autre couleur | Seule la position choisie change ; sélection et nom accessibles mis à jour | Conforme en DOM simulé |
-| Valider trois couleurs | Refus, saisie conservée, compteur et historique inchangés | Conforme en DOM simulé |
-| Valider quatre couleurs | Proposition identique dans l’API et l’historique, un seul essai et sélection remise à zéro | Conforme en DOM simulé |
-| Effacer, démarrer ou redémarrer via l’API | Effacement sans essai ; nouveau départ avec sélection vide ; démarrage invalide sans altérer la saisie | Conforme en DOM simulé |
-| Indices, répétitions, victoire au dixième, défaite et révélation | Comportements conservés | Tests existants réussis |
-
-Retour de l’étudiant le 25 novembre 2026 : l’apparence locale est approuvée après ouverture du jeu. Ce retour porte sur le design ; il ne confirme pas tous les scénarios fonctionnels. Le navigateur et l’appareil ne sont pas renseignés.
-
-Limite : l’outil de navigateur n’a pas pu démarrer lors de la réalisation du design. Les clics réels, le parcours au clavier et le rendu sur téléphone de la version 0.3 restent **non vérifiés par Codex dans un navigateur**. Les tests en DOM simulé ne les remplacent pas. La publication est demandée séparément par l’étudiant ; son suivi figure ci-dessous.
-
-### Publication de la version 0.3 (25 novembre 2026)
-
-- Publication demandée par l’étudiant après validation de l’apparence locale.
-- Documentation actualisée : accès au mode API, choix du design et consignes durables dans `AGENTS.md`.
-- Avant publication, les **21 tests automatisés ont été relancés avec succès (0 échec)** sur le code `9216766`, avec Node.js.
-- Le [déploiement du commit `ff0d895`](https://github.com/Maissa004/code-secret/actions/runs/45681673787) s’est terminé avec succès. Les cinq fichiers publics (`index.html`, `style.css`, `script.js`, `engine.js`, `planet.svg`) répondent en HTTP 200 et leur contenu correspond aux fichiers locaux, après normalisation des fins de ligne Windows et du marqueur UTF-8. La page publiée affiche `VERSION 0.3`.
-- L’URL `https://maissa004.github.io/code-secret/?test=1` répond en HTTP 200. Ce contrôle HTTP ne vérifie pas l’exécution de l’API ni les interactions dans un navigateur. Les limites de validation manuelle décrites ci-dessus restent applicables.
-- Le tag `jalon-1` reste sur la version de remise et n’est pas déplacé.
-
-Lors de cette publication 0.3, les essais de palette, de correction, de clavier et de téléphone n’étaient pas tous documentés. Les parcours automatisés et retours manuels ultérieurs sont maintenant décrits dans le bilan de décembre ; ils ne changent pas rétroactivement les observations de la version 0.3.
-
-### Version 0.2 — révélation après défaite (18 novembre 2026)
-
-Objectif : permettre de comprendre la solution après une défaite, tout en conservant les comportements déjà fonctionnels.
-
-- Avant modification fonctionnelle : les 14 tests d’origine passent sur le code de la version 0.1 (dernier commit de documentation : `c624846`). Les deux nouveaux tests du moteur échouent ensuite, car la fonction de révélation n’existe pas encore.
-- Après modification : les 14 tests d’origine sont conservés sans changement et passent toujours. Deux nouveaux tests du moteur et trois tests de l’interface en DOM simulé passent également, soit **19 tests réussis, 0 échec**, avec Node.js.
-- Il s’agit d’une évolution autorisée, pas d’une correction d’un défaut préexistant. Cette comparaison avant/après ne doit pas être présentée comme une correction pour le rendu.
-
-| Vérification automatisée | Résultat attendu | Résultat observé |
-| --- | --- | --- |
-| Avant le démarrage et jusqu’au neuvième essai, y compris après un refus | Solution indisponible pour l’affichage ; quatre « ? » dans le DOM simulé | Conforme |
-| Dix propositions valides incorrectes | État `lost`, dix essais et dix entrées d’historique ; code exact dans l’ordre avec ses noms dans le DOM simulé | Conforme |
-| Nouvelle proposition après défaite | Refus `game-finished` ; historique et code révélé inchangés | Conforme pour le moteur |
-| Modifier la copie du code révélé | Aucune modification du code interne | Conforme |
-| Victoire au dixième essai | État `won`, message de victoire et aucune révélation de défaite | Conforme |
-| Nouvelle partie après défaite | Solution précédente masquée ; historique vide et compteur à zéro | Conforme |
-| API et interface normale | Pas de champ `secret`/`solution` dans l’état, pas de méthode de révélation dans l’API ; validation et remise à zéro préservées | Conforme dans les cas automatisés |
-
-Limites : ces tests contrôlent le moteur et le contenu d’un DOM simulé, pas le rendu visuel, l’accessibilité réelle ou le tactile. Le contrôle navigateur de la révélation n’avait pas encore été effectué à cette étape ; il est désormais couvert dans les parcours du 9 décembre sur la version 0.4. Le retour de l’étudiant et les contrôles de publication ci-dessous conservent leur portée initiale limitée. Les essais manuels de la version 0.1 ci-dessous ne valent pas comme validation manuelle de cette évolution.
-
-Pour vérifier rapidement la nouvelle fonction dans le navigateur, ouvrir `index.html?test=1` puis exécuter dans la console :
-
-```javascript
-await window.codeSecretTest.startGame({
-  secret: ["rouge", "rouge", "bleu", "vert"]
-});
-for (let i = 0; i < 10; i++) {
-  await window.codeSecretTest.submitGuess(["jaune", "jaune", "jaune", "jaune"]);
-}
-```
-
-Attendu : après le dixième essai, les quatre couleurs **rouge, rouge, bleu, vert** apparaissent en haut, avec leurs noms. Le compteur indique 10/10, les dix lignes d’historique restent visibles et la saisie est désactivée. Cliquer ensuite sur « Nouvelle partie » : les quatre « ? » réapparaissent, le compteur revient à zéro et l’historique se vide.
-
-Retour manuel du 18 novembre 2026 : l’étudiant confirme que la nouvelle fonctionnalité fonctionne sur sa version locale (code du commit `8812b41`). Le scénario exact, le navigateur et l’appareil ne sont pas renseignés ; cette confirmation ne valide pas à elle seule chaque étape du scénario reproductible ci-dessus.
-
-### Publication GitHub Pages — préparation de J1
-
-Le 18 novembre 2026, le déploiement GitHub Pages du code `8812b41` s’est terminé avec succès. Contrôles effectués par Codex dans le navigateur intégré de l’application, sur l’URL publique :
-
-| Vérification | Attendu | Observé | Statut |
-| --- | --- | --- | --- |
-| Ouvrir le site publié | Page version 0.2, mise en forme et commandes présentes | Page chargée, code caché et compteur à 0/10 ; rendu inspecté | Réussi, navigateur |
-| Choisir rouge, bleu, vert puis valider | Message de refus ; compteur à 0 et historique vide | Message « Choisissez exactement quatre couleurs avant de valider. », 0/10, historique vide | Réussi, navigateur |
-| Ajouter jaune puis valider | Un essai et une entrée d’historique avec les quatre couleurs et les indices | 1/10, ligne rouge/bleu/vert/jaune, indices affichés 0 bien placée et 2 mal placées | Réussi, navigateur |
-| Cliquer sur « Nouvelle partie » | Compteur à 0, historique vide et sélection effacée | Remise à zéro conforme | Réussi, navigateur |
-
-Le code de cette partie était aléatoire : les indices ont été observés, mais leur exactitude n’a pas été validée avec un secret imposé. Ces essais ne couvrent ni la conformité complète de l’API, ni la révélation après dix essais, ni un smartphone réel. La version du logiciel de navigation n’a pas été relevée. Le tag `jalon-1` conserve ce même code avec la documentation de remise actualisée.
-
-### Historique des vérifications de la version 0.1
-
-Version testée : 0.1 (première version du code). Le 14 novembre 2026, les 14 tests automatisés de `tests/engine.test.cjs` ont réussi avec Node.js. Ils portent sur le moteur ; ils ne prouvent pas le rendu ni les interactions dans un navigateur.
-
-### Premiers tests manuels de l’interface
-
-L’étudiant a confirmé dans la conversation que les trois scénarios ci-dessous fonctionnent sur sa version locale 0.1 (code du commit `988a2ab`). Ces résultats sont rapportés par l’étudiant et n’ont pas été reproduits par Codex dans un navigateur. La date exacte d’exécution, le navigateur et l’appareil ne sont pas renseignés.
-
-| Scénario manuel | Résultat attendu | Résultat observé rapporté | Statut |
-| --- | --- | --- | --- |
-| Démarrer une partie, sélectionner seulement trois couleurs et valider | Message de refus ; compteur à 0 et historique vide | Comportement conforme confirmé par l’étudiant | Réussi, manuel |
-| Ajouter la quatrième couleur et valider | Compteur à 1 ; une ligne avec les quatre couleurs et les deux nombres d’indices | Comportement conforme confirmé par l’étudiant | Réussi, manuel |
-| Cliquer sur « Nouvelle partie » après un essai | Compteur à 0 ; historique et sélection effacés | Comportement conforme confirmé par l’étudiant | Réussi, manuel |
-
-Ces essais vérifient les premiers comportements de l’interface. Ils ne valident pas l’exactitude des indices par rapport à un code connu, la conformité de l’API ni l’utilisation sur smartphone. Les tests détaillés de l’API ont ensuite été exécutés sur la version 0.4 le 2 décembre ; voir le bilan ci-dessus.
-
-### Tests du moteur et vérifications restantes
-
-| Comportement à vérifier | Résultat attendu | Résultat observé | Statut |
-| --- | --- | --- | --- |
-| Soumettre trois couleurs au moteur pendant une partie | `invalid-length` ; compteur et historique inchangés | Résultat conforme | Réussi, automatisé |
-| Secret rouge, rouge, bleu, vert ; proposition rouge, bleu, rouge, rouge | 1 bien placée et 2 mal placées ; un essai consommé | Résultat conforme | Réussi, automatisé |
-| Les neuf exemples T01 à T09 du contrat | Indices attendus, un essai et une entrée d’historique par cas | Neuf cas conformes | Réussi, automatisé |
-| Trouver le code au dixième essai, après un refus au neuvième | Victoire avec dix essais et dix entrées dans l’historique | Résultat conforme | Réussi, automatisé |
-| Envoyer dix propositions valides incorrectes | Défaite au dixième essai | Résultat conforme | Réussi, automatisé |
-| Envoyer une proposition après la fin | Seul `lastError` change ; données de jeu inchangées | Résultat conforme | Réussi, automatisé |
-| Démarrer une nouvelle partie après victoire ou défaite | Compteur à zéro, historique vide et champs `last…` à null | Résultat conforme | Réussi, automatisé |
-| Démarrage invalide et entrées incorrectes | Erreurs normalisées dans l’ordre prévu ; démarrage invalide sans mutation | Résultat conforme | Réussi, automatisé |
-| Modifier les tableaux fournis et les objets retournés | Aucun changement indirect de l’état interne | Résultat conforme | Réussi, automatisé |
-| Comparer l’API avec l’écran, avec et sans `?test=1` | État cohérent et exposition conditionnelle de l’API | Accès contrôlé par le testeur API du 2 décembre (0.4) ; cohérence écran/API vérifiée par le scénario PWA publié du 13 décembre (0.4.1) | Réussi dans les cas exécutés |
-| Jouer au clavier et sur smartphone | Commandes utilisables et affichage adapté | Clavier et petits écrans simulés : parcours du 9 décembre réussis sur 0.4 ; essais Samsung rapportés séparément ci-dessus | Réussi dans les parcours couverts ; validation mobile partielle |
-
-Pour chaque vérification exécutée, noter :
-
-- la version ou le commit testé ;
-- le scénario et le résultat attendu ;
-- le résultat réellement observé ;
-- le type de test : manuel ou automatisé ;
-- les limites, notamment le navigateur ou l’appareil utilisé.
-
-Pour une correction, conserver la preuve du défaut avant modification et le résultat du même essai après correction.
-
-## Limites actuelles
-
-- Les résultats portent sur les versions, appareils et cas indiqués ; aucune certification générale n’est revendiquée. Le contrôle avec l’outil du professeur reste non vérifié.
-- Les séries complètes des testeurs API et interface concernent la version publiée 0.4. La version 0.4.1 dispose des 27 tests et des contrôles ciblés navigateur/HTTPS décrits ci-dessus.
-- Les six contrôles visuels du rapport API ne sont pas automatiquement validés. La lecture complète des captures d’interface, les autres navigateurs, les lecteurs d’écran et toutes les configurations d’appareil ne sont pas couverts.
-- Les essais manuels smartphone et PWA rapportés ne donnent pas tous une date, un modèle, une version de navigateur et un scénario complet. Les simulations ne remplacent pas ces essais réels.
-- Le cycle de mise à jour PWA complet avant/après entre deux publications réelles n’a pas été vérifié de bout en bout ; les simulations locales sont distinguées du site public.
-- Les rapports détaillés des testeurs restent dans les dossiers locaux séparés, hors du dépôt et du site publié.
-- Le retour sur le jeu d’un camarade reste à documenter. Une correction fonctionnelle du jeu avec preuve avant/après n’a pas encore été documentée ; ne pas en inventer pour le rendu. Le bonus de mutation n’a pas été réalisé.
-
-## Jalons
-
-### J1 — 20 novembre 2026
-
-Version préparée le 18 novembre 2026 : application 0.2, repérée par le tag Git `jalon-1`. Les liens du dépôt et de l’application figurent dans « Utilisation et accès ». Les 19 tests automatisés ont été relancés et passent (0 échec) avant publication. Les limites restantes sont conservées ci-dessus, notamment l’absence de correction d’un défaut réel documentée avant/après. La création du tag ne certifie pas à elle seule que toutes les exigences pédagogiques sont remplies. La remise sur Cyberlearn reste à effectuer par l’étudiant.
-
-- Première version publiée et vérifiée, éventuellement incomplète.
-- Liens du dépôt et de l’application.
-- Version identifiée par le tag `jalon-1`.
-- README avec règles, sources, choix, vérifications et questions ouvertes.
-- Une décision prise avec Codex et une correction documentée avec preuves avant/après.
-
-### J2 — 18 décembre 2026
-
-- Version finale identifiée par le tag `final`.
-- API 0.2 fonctionnelle sur l’application publiée.
-- Vérifications des règles, de l’API et du fonctionnement sur smartphone.
-- Bref retour après avoir essayé le jeu d’un camarade.
-- Documentation actualisée.
-- Vidéo individuelle de 4 à 5 minutes, à remettre sur Cyberlearn.
-
-Les heures exactes de remise sont indiquées sur Cyberlearn.
-
-## Périmètre et confidentialité
-
-Le projet ne comporte ni compte utilisateur, paiement, serveur applicatif, classement en ligne, service d’IA intégré ou clé API.
-
-Les extensions restent facultatives. La PWA, facultative dans l’énoncé initial, devient une exigence selon la nouvelle consigne rapportée par l’étudiant le 25 novembre 2026. La version 0.4 l’implémente avec installation, jeu hors ligne après préparation et mise à jour proposée au joueur ; les limites et vérifications restantes sont documentées ci-dessus.
-
-Ne publier dans GitHub aucune conversation, donnée personnelle, clé d’accès ou vidéo de présentation.
+Le projet ne contient ni compte utilisateur, paiement, classement en ligne, service d’IA intégré ni clé API. Les conversations, données personnelles et vidéos de présentation restent hors du dépôt. La PWA répond à la consigne complémentaire rapportée le 25 novembre. [Historique des jalons](HISTORIQUE.md#jalons).
